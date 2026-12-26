@@ -4,6 +4,8 @@ Cross-platform design system and **WCAG 2.2 AA–verified** design tokens for **
 
 Source tokens follow the [W3C Design Tokens (DTCG)](https://design-tokens.github.io/community-group/format/) format and are compiled with [Style Dictionary v5](https://styledictionary.com/) into native outputs for each platform.
 
+**Live preview:** https://wentzel.github.io/wentzel-design-system/
+
 ## Accessibility First
 
 - Light and dark semantic color tokens are **automatically checked** against WCAG 2.2 AA (4.5:1 normal text, 3:1 UI borders & focus rings) via `npm run check:contrast` and CI.
@@ -19,8 +21,11 @@ wentzel-design-system/
 ├── tokens/
 │   ├── primitives/          # Raw palette, typography, spacing, touch, motion, elevation
 │   └── semantic/            # Light & dark themes, semantic typography, focus indicators
+├── preview/
+│   └── index.html           # Accessible static preview site (deploys to GitHub Pages)
 ├── scripts/
 │   ├── build-tokens.mjs     # Compiles tokens → Web, iOS, and Android outputs
+│   ├── build-site.mjs       # Assembles preview/ + dist/web/ into _site/
 │   └── check-contrast.mjs   # Automated WCAG 2.2 AA/AAA contrast audit
 ├── dist/                    # Generated platform files (committed for direct consumption)
 │   ├── web/                 # tokens.css, tokens.js, tokens.d.ts, tokens-{light,dark}.json
@@ -28,7 +33,9 @@ wentzel-design-system/
 │   └── android/             # DesignTokens.kt (Jetpack Compose)
 ├── docs/
 │   └── ACCESSIBILITY.md     # Cross-platform accessibility guidelines
-└── .github/workflows/ci.yml # Builds tokens, audits contrast, checks dist/ freshness
+└── .github/workflows/
+    ├── ci.yml               # Builds tokens, audits contrast, checks dist/ freshness
+    └── pages.yml            # Deploys live preview site to GitHub Pages
 ```
 
 ## Development
@@ -44,7 +51,14 @@ Individual commands:
 
 ```bash
 npm run build           # regenerate dist/ from tokens/
+npm run build:site      # build static preview site into _site/
 npm run check:contrast  # validate light & dark semantic pairings
+```
+
+To preview locally:
+
+```bash
+npm run build:site && npx --yes serve _site
 ```
 
 > Never edit files in `dist/` directly — edit source tokens in `tokens/` and re-run `npm run build`.

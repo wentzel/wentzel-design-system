@@ -27,9 +27,10 @@
   ],
   "scripts": {
     "build": "node scripts/build-tokens.mjs",
+    "build:site": "npm run build && node scripts/build-site.mjs",
     "check:contrast": "node scripts/check-contrast.mjs",
     "test": "npm run build && npm run check:contrast",
-    "clean": "rm -rf dist"
+    "clean": "rm -rf dist _site"
   },
   "engines": {
     "node": ">=20"

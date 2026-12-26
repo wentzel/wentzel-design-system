@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Interactive preview of wentzel-design-system — WCAG 2.2 AA verified cross-platform design tokens for Web, iOS, and Android." />
+  <title>wentzel-design-system — Live Preview</title>
+  <link rel="stylesheet" href="./tokens.css" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-family: var(--wds-font-family-sans);
+      font-size: 16px;
+      background: var(--wds-semantic-color-bg-canvas);
+      color: var(--wds-semantic-color-text-primary);
+      line-height: var(--wds-font-line-height-normal);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--wds-semantic-color-bg-canvas);
+      color: var(--wds-semantic-color-text-primary);
+    }
+
+    code, pre, .mono {
+      font-family: var(--wds-font-family-mono);
+    }
+
+    :focus-visible {
+      outline: var(--wds-semantic-focus-width) solid var(--wds-semantic-color-focus-ring);
+      outline-offset: var(--wds-semantic-focus-offset);
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: var(--wds-space-2);
+      z-index: 100;
+      padding: var(--wds-space-2) var(--wds-space-4);
+      background: var(--wds-semantic-color-action-primary);
+      color: var(--wds-semantic-color-action-on-primary);
+      border-radius: var(--wds-radius-md);
+      font-weight: var(--wds-font-weight-medium);
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      left: var(--wds-space-2);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: var(--wds-space-6) var(--wds-space-4);
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: var(--wds-space-8) var(--wds-space-6);
+      }
+    }
+
+    .site-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--wds-space-4);
+      padding-bottom: var(--wds-space-5);
+      border-bottom: 1px solid var(--wds-semantic-color-border-subtle);
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: var(--wds-space-1);
+      min-width: 0;
+    }
+
+    .brand-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--wds-space-2);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: var(--wds-semantic-typography-heading2-font-size);
+      font-weight: var(--wds-semantic-typography-heading2-font-weight);
+      line-height: var(--wds-semantic-typography-heading2-line-height);
+      letter-spacing: var(--wds-semantic-typography-heading2-letter-spacing);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px var(--wds-space-2);
+      border-radius: var(--wds-radius-full);
+      font-size: var(--wds-font-size-xs);
+      font-weight: var(--wds-font-weight-medium);
+      background: var(--wds-semantic-color-status-success-bg);
+      color: var(--wds-semantic-color-status-success);
+      border: 1px solid var(--wds-semantic-color-status-success);
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: var(--wds-font-size-sm);
+      color: var(--wds-semantic-color-text-secondary);
+    }
+
+    .subtitle a {
+      color: var(--wds-semantic-color-text-link);
+      text-decoration: underline;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--wds-space-2);
+    }
+
+    .segmented {
+      display: inline-flex;
+      padding: 3px;
+      gap: 2px;
+      border-radius: var(--wds-radius-md);
+      background: var(--wds-semantic-color-bg-surface-muted);
+      border: 1px solid var(--wds-semantic-color-border-strong);
+    }
+
+    .segmented button {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--wds-semantic-color-text-primary);
+      font: inherit;
+      font-size: var(--wds-font-size-xs);
+      font-weight: var(--wds-font-weight-medium);
+      padding: var(--wds-space-1) var(--wds-space-3);
+      min-height: 36px;
+      border-radius: calc(var(--wds-radius-md) - 2px);
+      cursor: pointer;
+      transition: background-color var(--wds-motion-duration-fast) var(--wds-motion-easing-standard),
+                  color var(--wds-motion-duration-fast) var(--wds-motion-easing-standard);
+    }
+
+    .segmented button[aria-pressed="true"] {
+      background: var(--wds-semantic-color-action-primary);
+      color: var(--wds-semantic-color-action-on-primary);
+    }
+
+    .tablist {
+      display: flex;
+      gap: var(--wds-space-1);
+      overflow-x: auto;
+      white-space: nowrap;
+      padding: var(--wds-space-3) 0;
+      border-bottom: 1px solid var(--wds-semantic-color-border-subtle);
+      margin-bottom: var(--wds-space-6);
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--wds-semantic-color-text-secondary);
+      font: inherit;
+      font-size: var(--wds-font-size-sm);
+      font-weight: var(--wds-font-weight-medium);
+      padding: var(--wds-space-2) var(--wds-space-3);
+      min-height: var(--wds-target-size-comfortable);
+      border-radius: var(--wds-radius-md);
+      cursor: pointer;
+      transition: background-color var(--wds-motion-duration-fast) var(--wds-motion-easing-standard);
+    }
+
+    .tab-btn:hover {
+      background: var(--wds-semantic-color-bg-surface-muted);
+      color: var(--wds-semantic-color-text-primary);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--wds-semantic-color-bg-surface);
+      color: var(--wds-semantic-color-text-primary);
+      border-color: var(--wds-semantic-color-border-strong);
+    }
+
+    .panel[hidden] {
+      display: none;
+    }
+
+    .section-title {
+      margin: 0 0 var(--wds-space-1);
+      font-size: var(--wds-semantic-typography-heading3-font-size);
+      font-weight: var(--wds-semantic-typography-heading3-font-weight);
+      line-height: var(--wds-semantic-typography-heading3-line-height);
+    }
+
+    .section-desc {
+      margin: 0 0 var(--wds-space-4);
+      font-size: var(--wds-font-size-sm);
+      color: var(--wds-semantic-color-text-secondary);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--wds-space-4);
+    }
+
+    @media (min-width: 768px) {
+      .grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--wds-space-3);
+    }
+
+    @media (min-width: 640px) {
+      .grid-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--wds-space-3);
+    }
+
+    @media (min-width: 768px) {
+      .grid-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .card {
+      background: var(--wds-semantic-color-bg-surface);
+      border: 1px solid var(--wds-semantic-color-border-subtle);
+      border-radius: var(--wds-radius-lg);
+      padding: var(--wds-space-5);
+    }
+
+    .card-raised {
+      background: var(--wds-semantic-color-bg-surface-raised);
+      border: 1px solid var(--wds-semantic-color-border-subtle);
+      border-radius: var(--wds-radius-lg);
+      padding: var(--wds-space-5);
+      box-shadow: var(--wds-elevation-md);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--wds-space-1);
+      margin: var(--wds-space-4) 0;
+    }
+
+    .field label {
+      font-size: var(--wds-semantic-typography-label-font-size);
+      font-weight: var(--wds-semantic-typography-label-font-weight);
+    }
+
+    .input {
+      width: 100%;
+      min-height: var(--wds-target-size-comfortable);
+      padding: var(--wds-space-2) var(--wds-space-3);
+      font: inherit;
+      font-size: var(--wds-font-size-sm);
+      background: var(--wds-semantic-color-bg-canvas);
+      color: var(--wds-semantic-color-text-primary);
+      border: 1px solid var(--wds-semantic-color-border-strong);
+      border-radius: var(--wds-radius-md);
+    }
+
+    .helper {
+      margin: 0;
+      font-size: var(--wds-font-size-xs);
+      color: var(--wds-semantic-color-text-secondary);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--wds-space-2);
+      align-items: center;
+    }
+
+    .btn {
+      appearance: none;
+      font: inherit;
+      font-size: var(--wds-semantic-typography-label-font-size);
+      font-weight: var(--wds-semantic-typography-label-font-weight);
+      min-height: var(--wds-target-size-comfortable);
+      padding: var(--wds-space-2) var(--wds-space-4);
+      border-radius: var(--wds-radius-md);
+      cursor: pointer;
+      transition: background-color var(--wds-motion-duration-fast) var(--wds-motion-easing-standard);
+    }
+
+    .btn-primary {
+      border: 1px solid transparent;
+      background: var(--wds-semantic-color-action-primary);
+      color: var(--wds-semantic-color-action-on-primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--wds-semantic-color-action-primary-hover);
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--wds-semantic-color-border-strong);
+      background: transparent;
+      color: var(--wds-semantic-color-text-primary);
+    }
+
+    .btn-secondary:hover {
+      background: var(--wds-semantic-color-bg-surface-muted);
+    }
+
+    .status-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--wds-space-3);
+    }
+
+    .alert {
+      border-radius: var(--wds-radius-md);
+      padding: var(--wds-space-3) var(--wds-space-4);
+      border: 1px solid currentColor;
+    }
+
+    .alert-title {
+      margin: 0;
+      font-size: var(--wds-font-size-sm);
+      font-weight: var(--wds-font-weight-semibold);
+    }
+
+    .alert-body {
+      margin: var(--wds-space-1) 0 0;
+      font-size: var(--wds-font-size-xs);
+    }
+
+    .alert-success {
+      background: var(--wds-semantic-color-status-success-bg);
+      color: var(--wds-semantic-color-status-success);
+    }
+
+    .alert-warning {
+      background: var(--wds-semantic-color-status-warning-bg);
+      color: var(--wds-semantic-color-status-warning);
+    }
+
+    .alert-danger {
+      background: var(--wds-semantic-color-status-danger-bg);
+      color: var(--wds-semantic-color-status-danger);
+    }
+
+    .alert-info {
+      background: var(--wds-semantic-color-status-info-bg);
+      color: var(--wds-semantic-color-status-info);
+    }
+
+    .copy-card {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      font: inherit;
+      color: inherit;
+      background: var(--wds-semantic-color-bg-surface);
+      border: 1px solid var(--wds-semantic-color-border-subtle);
+      border-radius: var(--wds-radius-md);
+      padding: var(--wds-space-3);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--wds-space-3);
+      transition: border-color var(--wds-motion-duration-fast) var(--wds-motion-easing-standard);
+    }
+
+    .copy-card:hover {
+      border-color: var(--wds-semantic-color-border-strong);
+    }
+
+    .swatch-sample {
+      width: 48px;
+      height: 40px;
+      border-radius: var(--wds-radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--wds-font-size-sm);
+      font-weight: var(--wds-font-weight-semibold);
+      flex-shrink: 0;
+      border: 1px solid var(--wds-semantic-color-border-subtle);
+    }
+
+    .pair-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .pair-label {
+      margin: 0;
+      font-size: var(--wds-font-size-xs);
+      font-weight: var(--wds-font-weight-semibold);
+    }
+
+    .pair-ref {
+      margin: 2px 0 0;
+      font-size: var(--wds-font-size-xs);
+      color: var(--wds-semantic-color-text-secondary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .ratio-box {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .ratio-num {
+      display: block;
+      font-size: var(--wds-font-size-xs);
+      font-weight: var(--wds-font-weight-semibold);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tier-pill {
+      display: inline-block;
+      margin-top: 2px;
+      padding: 1px 6px;
+      font-size: var(--wds-font-size-xs);
+      border-radius: var(--wds-radius-sm);
+      background: var(--wds-semantic-color-status-success-bg);
+      color: var(--wds-semantic-color-status-success);
+    }
+
+    .ramp-group {
+      margin-top: var(--wds-space-4);
+    }
+
+    .ramp-name {
+      margin: 0 0 var(--wds-space-2);
+      font-size: var(--wds-font-size-xs);
+      font-weight: var(--wds-font-weight-semibold);
+      text-transform: capitalize;
+      color: var(--wds-semantic-color-text-secondary);
+    }
+
+    .ramp-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--wds-space-2);
+    }
+
+    @media (min-width: 640px) {
+      .ramp-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 960px) {
+      .ramp-grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+      }
+    }
+
+    .ramp-chip {
+      appearance: none;
+      padding: 0;
+      font: inherit;
+      color: inherit;
+      background: var(--wds-semantic-color-bg-surface);
+      border: 1px solid var(--wds-semantic-color-border-subtle);
+      border-radius: var(--wds-radius-sm);
+      overflow: hidden;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .ramp-color {
+      height: 36px;
+      width: 100%;
+    }
+
+    .ramp-label {
+      display: block;
+      padding: 4px 2px;
+      font-size: var(--wds-font-size-xs);
+      line-height: 1.2;
+    }
+
+    .type-row {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      font: inherit;
+      color: inherit;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--wds-semantic-color-border-subtle);
+      padding: var(--wds-space-4) var(--wds-space-2);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--wds-space-1);
+    }
+
+    @media (min-width: 768px) {
+      .type-row {
+        flex-direction: row;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: var(--wds-space-4);
+      }
+    }
+
+    .type-row:hover {
+      background: var(--wds-semantic-color-bg-surface);
+    }
+
+    .type-spec {
+      font-size: var(--wds-font-size-xs);
+      color: var(--wds-semantic-color-text-secondary);
+      flex-shrink: 0;
+    }
+
+    .space-row {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      font: inherit;
+      color: inherit;
+      background: transparent;
+      border: none;
+      border-radius: var(--wds-radius-sm);
+      padding: var(--wds-space-2);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--wds-space-3);
+    }
+
+    .space-row:hover {
+      background: var(--wds-semantic-color-bg-surface);
+    }
+
+    .space-key {
+      width: 96px;
+      font-size: var(--wds-font-size-xs);
+      color: var(--wds-semantic-color-text-secondary);
+      flex-shrink: 0;
+    }
+
+    .space-track {
+      flex: 1;
+      height: 16px;
+      background: var(--wds-semantic-color-bg-surface-muted);
+      border-radius: var(--wds-radius-sm);
+      overflow: hidden;
+    }
+
+    .space-bar {
+      height: 100%;
+      background: var(--wds-semantic-color-action-primary);
+      border-radius: var(--wds-radius-sm);
+    }
+
+    .space-ref {
+      display: none;
+      font-size: var(--wds-font-size-xs);
+      color: var(--wds-semantic-color-text-secondary);
+    }
+
+    @media (min-width: 640px) {
+      .space-ref {
+        display: inline;
+      }
+    }
+
+    .target-card {
+      appearance: none;
+      text-align: left;
+      font: inherit;
+      color: inherit;
+      background: var(--wds-semantic-color-bg-surface);
+      border: 1px solid var(--wds-semantic-color-border-subtle);
+      border-radius: var(--wds-radius-md);
+      padding: var(--wds-space-4);
+      display: flex;
+      align-items: center;
+      gap: var(--wds-space-4);
+      cursor: pointer;
+    }
+
+    .target-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 2px dashed var(--wds-semantic-color-action-primary);
+      color: var(--wds-semantic-color-action-primary);
+      border-radius: var(--wds-radius-sm);
+      font-size: var(--wds-font-size-xs);
+      font-weight: var(--wds-font-weight-semibold);
+    }
+
+    .radius-card {
+      appearance: none;
+      font: inherit;
+      color: inherit;
+      background: var(--wds-semantic-color-bg-surface);
+      border: 1px solid var(--wds-semantic-color-border-strong);
+      padding: var(--wds-space-4) var(--wds-space-2);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--wds-space-1);
+    }
+
+    .elev-card {
+      background: var(--wds-semantic-color-bg-surface-raised);
+      border: 1px solid var(--wds-semantic-color-border-subtle);
+      border-radius: var(--wds-radius-lg);
+      padding: var(--wds-space-4);
+      text-align: center;
+    }
+
+    .motion-track {
+      height: 44px;
+      border-radius: var(--wds-radius-md);
+      background: var(--wds-semantic-color-bg-surface-muted);
+      padding: 0 var(--wds-space-2);
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .motion-puck {
+      width: 36px;
+      height: 24px;
+      border-radius: var(--wds-radius-sm);
+      background: var(--wds-semantic-color-action-primary);
+      transition-property: transform;
+      transition-timing-function: var(--wds-motion-easing-standard);
+    }
+
+    .motion-puck.moved {
+      transform: translateX(132px);
+    }
+
+    @media (max-width: 480px) {
+      .motion-puck.moved {
+        transform: translateX(80px);
+      }
+    }
+
+    .force-focus {
+      outline: var(--wds-semantic-focus-width) solid var(--wds-semantic-color-focus-ring);
+      outline-offset: var(--wds-semantic-focus-offset);
+    }
+
+    .divider {
+      border: 0;
+      border-top: 1px solid var(--wds-semantic-color-border-subtle);
+      margin: var(--wds-space-6) 0;
+    }
+
+    .site-footer {
+      margin-top: var(--wds-space-8);
+      padding-top: var(--wds-space-4);
+      border-top: 1px solid var(--wds-semantic-color-border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--wds-space-2);
+      font-size: var(--wds-font-size-xs);
+      color: var(--wds-semantic-color-text-secondary);
+    }
+
+    .site-footer a {
+      color: var(--wds-semantic-color-text-link);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: var(--wds-space-4);
+      right: var(--wds-space-4);
+      background: var(--wds-semantic-color-text-primary);
+      color: var(--wds-semantic-color-text-inverse);
+      padding: var(--wds-space-2) var(--wds-space-4);
+      border-radius: var(--wds-radius-md);
+      box-shadow: var(--wds-elevation-lg);
+      font-size: var(--wds-font-size-xs);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--wds-motion-duration-fast) var(--wds-motion-easing-standard);
+    }
+
+    .toast.visible {
+      opacity: 1;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .error-box {
+      padding: var(--wds-space-4);
+      border-radius: var(--wds-radius-md);
+      background: var(--wds-semantic-color-status-danger-bg);
+      color: var(--wds-semantic-color-status-danger);
+      border: 1px solid var(--wds-semantic-color-status-danger);
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <div class="container">
+    <header class="site-header">
+      <div class="brand">
+        <div class="brand-row">
+          <h1>wentzel-design-system</h1>
+          <span class="badge" id="wcag-badge">WCAG 2.2 AA</span>
+        </div>
+        <p class="subtitle">
+          Cross-platform design tokens for Web, iOS, and Android.
+          <a href="https://github.com/wentzel/wentzel-design-system">View on GitHub</a> ·
+          <a href="https://github.com/wentzel/wentzel-design-system/blob/main/docs/ACCESSIBILITY.md">Accessibility Guide</a>
+        </p>
+      </div>
+
+      <div class="controls">
+        <div class="segmented" role="group" aria-label="Copy token format">
+          <button type="button" data-plat="web" aria-pressed="true">Web CSS</button>
+          <button type="button" data-plat="ios" aria-pressed="false">iOS</button>
+          <button type="button" data-plat="android" aria-pressed="false">Android</button>
+        </div>
+        <div class="segmented" role="group" aria-label="Theme">
+          <button type="button" data-theme-opt="light" aria-pressed="true">Light</button>
+          <button type="button" data-theme-opt="dark" aria-pressed="false">Dark</button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="tablist" role="tablist" aria-label="Design system sections">
+      <button type="button" class="tab-btn" role="tab" id="tab-specimen" aria-controls="panel-specimen" aria-selected="true" tabindex="0">UI Specimen</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-colors" aria-controls="panel-colors" aria-selected="false" tabindex="-1">Colors &amp; Contrast</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-typography" aria-controls="panel-typography" aria-selected="false" tabindex="-1">Typography</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-layout" aria-controls="panel-layout" aria-selected="false" tabindex="-1">Spacing &amp; Targets</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-motion" aria-controls="panel-motion" aria-selected="false" tabindex="-1">Motion &amp; Focus</button>
+    </nav>
+
+    <main id="main-content" tabindex="-1">
+      <div id="load-error" class="error-box" hidden></div>
+
+      <section id="panel-specimen" class="panel" role="tabpanel" aria-labelledby="tab-specimen"></section>
+      <section id="panel-colors" class="panel" role="tabpanel" aria-labelledby="tab-colors" hidden></section>
+      <section id="panel-typography" class="panel" role="tabpanel" aria-labelledby="tab-typography" hidden></section>
+      <section id="panel-layout" class="panel" role="tabpanel" aria-labelledby="tab-layout" hidden></section>
+      <section id="panel-motion" class="panel" role="tabpanel" aria-labelledby="tab-motion" hidden></section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Generated live from <code class="mono">dist/web/tokens-*.json</code> and <code class="mono">dist/web/tokens.css</code>.</span>
+      <span id="token-count">Loading tokens…</span>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast mono" aria-hidden="true"></div>
+  <div id="announcer" class="sr-only" aria-live="polite"></div>
+
+  <script>
+    const CONTRAST_PAIRS = [
+      { fg: 'semantic.color.text.primary', bg: 'semantic.color.bg.canvas', min: 4.5, label: 'Primary text on canvas' },
+      { fg: 'semantic.color.text.primary', bg: 'semantic.color.bg.surface', min: 4.5, label: 'Primary text on surface' },
+      { fg: 'semantic.color.text.primary', bg: 'semantic.color.bg.surfaceRaised', min: 4.5, label: 'Primary text on raised surface' },
+      { fg: 'semantic.color.text.secondary', bg: 'semantic.color.bg.canvas', min: 4.5, label: 'Secondary text on canvas' },
+      { fg: 'semantic.color.text.secondary', bg: 'semantic.color.bg.surface', min: 4.5, label: 'Secondary text on surface' },
+      { fg: 'semantic.color.text.secondary', bg: 'semantic.color.bg.surfaceMuted', min: 4.5, label: 'Secondary text on muted surface' },
+      { fg: 'semantic.color.text.link', bg: 'semantic.color.bg.canvas', min: 4.5, label: 'Link text on canvas' },
+      { fg: 'semantic.color.text.link', bg: 'semantic.color.bg.surface', min: 4.5, label: 'Link text on surface' },
+      { fg: 'semantic.color.action.onPrimary', bg: 'semantic.color.action.primary', min: 4.5, label: 'On-primary text on primary button' },
+      { fg: 'semantic.color.action.onPrimary', bg: 'semantic.color.action.primaryHover', min: 4.5, label: 'On-primary text on primary hover' },
+      { fg: 'semantic.color.border.strong', bg: 'semantic.color.bg.canvas', min: 3.0, label: 'Strong border on canvas (SC 1.4.11)' },
+      { fg: 'semantic.color.border.strong', bg: 'semantic.color.bg.surface', min: 3.0, label: 'Strong border on surface (SC 1.4.11)' },
+      { fg: 'semantic.color.focus.ring', bg: 'semantic.color.bg.canvas', min: 3.0, label: 'Focus ring on canvas (SC 2.4.13)' },
+      { fg: 'semantic.color.focus.ring', bg: 'semantic.color.bg.surface', min: 3.0, label: 'Focus ring on surface (SC 2.4.13)' },
+      { fg: 'semantic.color.status.success', bg: 'semantic.color.status.successBg', min: 4.5, label: 'Success text on success background' },
+      { fg: 'semantic.color.status.warning', bg: 'semantic.color.status.warningBg', min: 4.5, label: 'Warning text on warning background' },
+      { fg: 'semantic.color.status.danger', bg: 'semantic.color.status.dangerBg', min: 4.5, label: 'Danger text on danger background' },
+      { fg: 'semantic.color.status.info', bg: 'semantic.color.status.infoBg', min: 4.5, label: 'Info text on info background' },
+      { fg: 'semantic.color.status.success', bg: 'semantic.color.bg.canvas', min: 4.5, label: 'Success text on canvas' },
+      { fg: 'semantic.color.status.warning', bg: 'semantic.color.bg.canvas', min: 4.5, label: 'Warning text on canvas' },
+      { fg: 'semantic.color.status.danger', bg: 'semantic.color.bg.canvas', min: 4.5, label: 'Danger text on canvas' },
+      { fg: 'semantic.color.status.info', bg: 'semantic.color.bg.canvas', min: 4.5, label: 'Info text on canvas' },
+    ];
+
+    const state = {
+      theme: window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light',
+      platform: 'web',
+      tab: 'specimen',
+      reducedMotion: window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+      moved: false,
+      lightTokens: null,
+      darkTokens: null,
+    };
+
+    function hexToRgb(hex) {
+      const clean = String(hex).trim().replace(/^#/, '');
+      return [
+        parseInt(clean.slice(0, 2), 16),
+        parseInt(clean.slice(2, 4), 16),
+        parseInt(clean.slice(4, 6), 16),
+      ];
+    }
+
+    function luminance(hex) {
+      const [r, g, b] = hexToRgb(hex).map((v) => {
+        const s = v / 255;
+        return s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+      });
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    }
+
+    function contrastRatio(a, b) {
+      const l1 = luminance(a);
+      const l2 = luminance(b);
+      return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function toCamel(parts) {
+      return parts
+        .join('-')
+        .split(/[-_]/)
+        .filter(Boolean)
+        .map((p, i) => (i === 0 ? p.charAt(0).toLowerCase() + p.slice(1) : p.charAt(0).toUpperCase() + p.slice(1)))
+        .join('');
+    }
+
+    function formatTokenRef(key, tokenObj) {
+      if (state.platform === 'web') return `var(${tokenObj.cssVar})`;
+      const parts = key.split('.');
+      if (parts[0] === 'semantic' && parts[1] === 'color') {
+        const prop = toCamel(parts.slice(2));
+        if (state.platform === 'ios') return `DesignTokens.Colors.${prop}`;
+        return state.theme === 'dark' ? `DesignTokens.DarkColors.${prop}` : `DesignTokens.LightColors.${prop}`;
+      }
+      if (parts[0] === 'space') {
+        const name = /^\d/.test(parts[1]) ? `s${parts[1]}` : parts[1];
+        return `DesignTokens.Spacing.${name}`;
+      }
+      if (parts[0] === 'radius') return `DesignTokens.Radius.${parts[1]}`;
+      if (parts[0] === 'targetSize') return `DesignTokens.TargetSize.${parts[1]}`;
+      if (parts[0] === 'semantic' && parts[1] === 'focus') return `DesignTokens.Focus.${parts[2]}`;
+      if (parts[0] === 'font' && parts[1] === 'size') {
+        const name = /^\d/.test(parts[2]) ? `s${parts[2]}` : parts[2];
+        return `DesignTokens.FontSize.${name}`;
+      }
+      return key;
+    }
+
+    let toastTimer;
+    function announceCopy(text) {
+      const toast = document.getElementById('toast');
+      const announcer = document.getElementById('announcer');
+      toast.textContent = `Copied ${text}`;
+      toast.classList.add('visible');
+      announcer.textContent = `Copied ${text} to clipboard`;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('visible'), 1800);
+    }
+
+    async function copyToClipboard(text) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        }
+      } catch {
+        // Clipboard permission can be unavailable in some contexts.
+      }
+      announceCopy(text);
+    }
+
+    function currentTokens() {
+      return state.theme === 'dark' ? state.darkTokens : state.lightTokens;
+    }
+
+    function pxNumber(val) {
+      const match = String(val).match(/^(-?\d+(?:\.\d+)?)px$/i);
+      return match ? Number(match[1]) : 0;
+    }
+
+    function msNumber(val) {
+      const match = String(val).match(/^(-?\d+(?:\.\d+)?)ms$/i);
+      return match ? Number(match[1]) : 0;
+    }
+
+    function renderSpecimen() {
+      const panel = document.getElementById('panel-specimen');
+      panel.innerHTML = `
+        <div class="grid-2">
+          <article class="card-raised">
+            <p class="helper mono" style="margin: 0 0 6px;">SAMPLE COMPONENT CARD</p>
+            <h2 class="section-title">Accessible by Default</h2>
+            <p class="section-desc" style="margin-bottom: 0;">
+              Every surface, input border, focus ring, and status message is powered directly by
+              <code class="mono">tokens.css</code> and adapts cleanly between light and dark themes.
+              <a href="#colors" id="jump-colors" style="color: var(--wds-semantic-color-text-link);">Inspect contrast ratios</a>.
+            </p>
+            <div class="field">
+              <label for="specimen-email">Work email</label>
+              <input id="specimen-email" type="email" class="input" placeholder="you@example.com" />
+              <p class="helper">Uses <code class="mono">border.strong</code> (≥ 3:1 SC 1.4.11) and a 2px offset focus ring.</p>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary">Primary Action</button>
+              <button type="button" class="btn btn-secondary">Secondary</button>
+            </div>
+          </article>
+
+          <div class="status-stack">
+            <h2 class="section-title">Status Alerts</h2>
+            <p class="section-desc" style="margin-bottom: 0;">Status hues are always paired with explicit labels and icons—never color alone (SC 1.4.1).</p>
+            <div class="alert alert-success" role="status">
+              <p class="alert-title">✓ Success</p>
+              <p class="alert-body">All semantic light and dark token pairs meet WCAG 2.2 AA.</p>
+            </div>
+            <div class="alert alert-warning" role="status">
+              <p class="alert-title">⚠ Warning</p>
+              <p class="alert-body">Reserve <code>border.subtle</code> strictly for decorative dividers.</p>
+            </div>
+            <div class="alert alert-danger" role="alert">
+              <p class="alert-title">✕ Error</p>
+              <p class="alert-body">CI blocks changes if any color pair drops below required contrast.</p>
+            </div>
+            <div class="alert alert-info" role="status">
+              <p class="alert-title">ℹ Info</p>
+              <p class="alert-body">Typography scales using <code>rem</code> (Web), Dynamic Type (iOS), and <code>sp</code> (Android).</p>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('jump-colors').addEventListener('click', (e) => {
+        e.preventDefault();
+        selectTab('colors');
+      });
+    }
+
+    function renderColors() {
+      const tokens = currentTokens();
+      let passCount = 0;
+
+      const pairCards = CONTRAST_PAIRS.map((pair) => {
+        const fg = tokens[pair.fg];
+        const bg = tokens[pair.bg];
+        if (!fg || !bg) return '';
+        const ratio = contrastRatio(fg.value, bg.value);
+        const passed = ratio >= pair.min;
+        if (passed) passCount++;
+        const tier = pair.min >= 4.5 ? (ratio >= 7 ? 'AAA' : 'AA') : 'AA-UI';
+        const ref = formatTokenRef(pair.fg, fg);
+        return `
+          <button type="button" class="copy-card" data-copy="${escapeHtml(ref)}" aria-label="Copy ${escapeHtml(ref)}">
+            <div style="display:flex;align-items:center;gap:12px;min-width:0;flex:1;">
+              <div class="swatch-sample" style="background:${escapeHtml(bg.value)};color:${escapeHtml(fg.value)};">Aa</div>
+              <div class="pair-meta">
+                <p class="pair-label">${escapeHtml(pair.label)}</p>
+                <p class="pair-ref mono">${escapeHtml(ref)}</p>
+              </div>
+            </div>
+            <div class="ratio-box">
+              <span class="ratio-num mono">${ratio.toFixed(2)}:1</span>
+              <span class="tier-pill mono">${passed ? tier : 'FAIL'}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('wcag-badge').textContent = `WCAG 2.2 AA · ${passCount}/${CONTRAST_PAIRS.length}`;
+
+      const groups = {};
+      for (const [key, token] of Object.entries(tokens)) {
+        if (key.startsWith('color.')) {
+          const [, family, step] = key.split('.');
+          if (!groups[family]) groups[family] = [];
+          groups[family].push({ key, step, token });
+        }
+      }
+
+      const rampsHtml = Object.entries(groups).map(([family, stops]) => {
+        stops.sort((a, b) => Number(a.step) - Number(b.step));
+        const chips = stops.map(({ key, step, token }) => {
+          const ref = state.platform === 'web' ? `var(${token.cssVar})` : key;
+          return `
+            <button type="button" class="ramp-chip" data-copy="${escapeHtml(ref)}" title="${escapeHtml(ref)} (${escapeHtml(token.value)})">
+              <div class="ramp-color" style="background:${escapeHtml(token.value)};"></div>
+              <span class="ramp-label mono">${escapeHtml(step)}</span>
+            </button>
+          `;
+        }).join('');
+        return `
+          <div class="ramp-group">
+            <h3 class="ramp-name">${escapeHtml(family)}</h3>
+            <div class="ramp-grid">${chips}</div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('panel-colors').innerHTML = `
+        <h2 class="section-title">Semantic Contrast Pairs (${state.theme.toUpperCase()} theme)</h2>
+        <p class="section-desc">Calculated live in the browser from the active theme JSON. Click any pair to copy its token reference.</p>
+        <div class="grid-2">${pairCards}</div>
+        <hr class="divider" />
+        <h2 class="section-title">Primitive Color Ramps</h2>
+        <p class="section-desc">Source palettes used by semantic roles. Click any swatch to copy its reference.</p>
+        ${rampsHtml}
+      `;
+    }
+
+    function renderTypography() {
+      const tokens = currentTokens();
+      const styles = ['display', 'heading1', 'heading2', 'heading3', 'body', 'bodySmall', 'label', 'caption', 'code'];
+      const samples = {
+        display: 'Display Heading',
+        heading1: 'Heading 1',
+        heading2: 'Heading 2',
+        heading3: 'Heading 3',
+        body: 'Body text keeps a generous 1.5 line height so reading stays comfortable across web, iOS, and Android.',
+        bodySmall: 'Small body text for supporting descriptions and compact layouts.',
+        label: 'Form Label / Button Text',
+        caption: 'CAPTION & METADATA (12PX MINIMUM)',
+        code: 'DesignTokens.Colors.textPrimary',
+      };
+
+      const rows = styles.map((name) => {
+        const prefix = `semantic.typography.${name}`;
+        const fs = tokens[`${prefix}.fontSize`];
+        const fw = tokens[`${prefix}.fontWeight`];
+        const lh = tokens[`${prefix}.lineHeight`];
+        const ls = tokens[`${prefix}.letterSpacing`];
+        const ff = tokens[`${prefix}.fontFamily`];
+        const px = pxNumber(fs.value);
+        const rem = Number((px / 16).toFixed(4));
+        const ref = state.platform === 'web' ? `var(${fs.cssVar})` : `${prefix}.fontSize`;
+        return `
+          <button type="button" class="type-row" data-copy="${escapeHtml(ref)}">
+            <span style="font-family:${escapeHtml(ff.value)};font-size:${rem}rem;font-weight:${escapeHtml(fw.value)};line-height:${escapeHtml(lh.value)};letter-spacing:${escapeHtml(ls.value)};">${escapeHtml(samples[name])}</span>
+            <span class="type-spec mono">${name} · ${rem}rem (${px}px) · w${escapeHtml(fw.value)} · lh ${escapeHtml(lh.value)}</span>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('panel-typography').innerHTML = `
+        <h2 class="section-title">Semantic Typography Scale</h2>
+        <p class="section-desc">Click any style to copy its token reference. Web uses <code class="mono">rem</code>, iOS pairs with Dynamic Type, and Android exports <code class="mono">sp</code>.</p>
+        <div>${rows}</div>
+      `;
+    }
+
+    function renderLayout() {
+      const tokens = currentTokens();
+      const spaceKeys = Object.keys(tokens)
+        .filter((k) => k.startsWith('space.'))
+        .sort((a, b) => Number(a.split('.')[1]) - Number(b.split('.')[1]));
+
+      const spaceRows = spaceKeys.map((key) => {
+        const t = tokens[key];
+        const px = pxNumber(t.value);
+        const pct = Math.min(100, (px / 64) * 100);
+        const ref = formatTokenRef(key, t);
+        return `
+          <button type="button" class="space-row" data-copy="${escapeHtml(ref)}">
+            <span class="space-key mono">${escapeHtml(key.split('.')[1])} (${escapeHtml(t.value)})</span>
+            <span class="space-track"><span class="space-bar" style="width:${pct}%;"></span></span>
+            <span class="space-ref mono">${escapeHtml(ref)}</span>
+          </button>
+        `;
+      }).join('');
+
+      const targetCards = ['min', 'ios', 'android'].map((name) => {
+        const key = `targetSize.${name}`;
+        const t = tokens[key];
+        const px = pxNumber(t.value);
+        const ref = formatTokenRef(key, t);
+        return `
+          <button type="button" class="target-card" data-copy="${escapeHtml(ref)}">
+            <span class="target-box mono" style="width:${px}px;height:${px}px;">${px}</span>
+            <span>
+              <strong style="display:block;font-size:var(--wds-font-size-sm);">${escapeHtml(key)}</strong>
+              <span class="helper">${escapeHtml(t.description || t.value)}</span>
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      const radiusCards = ['none', 'sm', 'md', 'lg', 'xl', 'full'].map((name) => {
+        const key = `radius.${name}`;
+        const t = tokens[key];
+        const ref = formatTokenRef(key, t);
+        return `
+          <button type="button" class="radius-card" style="border-radius:${escapeHtml(t.value)};" data-copy="${escapeHtml(ref)}">
+            <strong style="font-size:var(--wds-font-size-xs);">${escapeHtml(name)}</strong>
+            <span class="helper mono">${escapeHtml(t.value)}</span>
+          </button>
+        `;
+      }).join('');
+
+      const elevCards = ['none', 'sm', 'md', 'lg'].map((name) => {
+        const key = `elevation.${name}`;
+        const t = tokens[key];
+        const shadow = t.value;
+        const cssShadow = `${shadow.offsetX} ${shadow.offsetY} ${shadow.blur} ${shadow.spread} ${shadow.color}`;
+        return `
+          <div class="elev-card" style="box-shadow:${escapeHtml(cssShadow)};">
+            <strong style="font-size:var(--wds-font-size-sm);">elevation.${escapeHtml(name)}</strong>
+            <p class="helper mono" style="margin-top:4px;">${escapeHtml(shadow.offsetY)} / ${escapeHtml(shadow.blur)}</p>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('panel-layout').innerHTML = `
+        <h2 class="section-title">Spacing Scale (4px / 4pt / 4dp base)</h2>
+        <p class="section-desc">Click any step to copy its token reference.</p>
+        <div>${spaceRows}</div>
+        <hr class="divider" />
+        <h2 class="section-title">Touch Target Minimums</h2>
+        <p class="section-desc">Interactive hit areas across WCAG 2.2, Apple HIG, and Material Design.</p>
+        <div class="grid-3">${targetCards}</div>
+        <hr class="divider" />
+        <h2 class="section-title">Border Radii</h2>
+        <div class="grid-4" style="grid-template-columns:repeat(auto-fit,minmax(120px,1fr));">${radiusCards}</div>
+        <hr class="divider" />
+        <h2 class="section-title">Elevation Shadows</h2>
+        <div class="grid-4">${elevCards}</div>
+      `;
+    }
+
+    function renderMotion() {
+      const tokens = currentTokens();
+      const tracks = ['instant', 'fast', 'normal', 'slow'].map((name) => {
+        const key = `motion.duration.${name}`;
+        const t = tokens[key];
+        const rawMs = msNumber(t.value);
+        const activeMs = state.reducedMotion ? 0 : rawMs;
+        return `
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:var(--wds-font-size-xs);">
+              <strong>${escapeHtml(key)}</strong>
+              <span class="mono" style="color:var(--wds-semantic-color-text-secondary);">${activeMs}ms${state.reducedMotion && rawMs > 0 ? ' (reduced)' : ''}</span>
+            </div>
+            <div class="motion-track">
+              <div class="motion-puck ${state.moved ? 'moved' : ''}" style="transition-duration:${activeMs}ms;"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('panel-motion').innerHTML = `
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;">
+          <div>
+            <h2 class="section-title" style="margin-bottom:2px;">Motion Durations</h2>
+            <p class="section-desc" style="margin-bottom:0;">Automatically collapses to <code class="mono">0ms</code> under <code class="mono">prefers-reduced-motion: reduce</code>.</p>
+          </div>
+          <div class="btn-row">
+            <label style="display:inline-flex;align-items:center;gap:6px;font-size:var(--wds-font-size-sm);cursor:pointer;">
+              <input id="reduce-motion-toggle" type="checkbox" ${state.reducedMotion ? 'checked' : ''} />
+              Simulate reduced motion
+            </label>
+            <button type="button" id="toggle-motion-btn" class="btn btn-primary">Toggle Position</button>
+          </div>
+        </div>
+        <div class="grid-2">${tracks}</div>
+        <hr class="divider" />
+        <h2 class="section-title">Focus Indicator Specimen (SC 2.4.11 &amp; SC 2.4.13)</h2>
+        <p class="section-desc">2px solid outline with 2px offset using <code class="mono">semantic.color.focus.ring</code> (≥ 6.41:1 on canvas and surface).</p>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary force-focus">Simulated Focus</button>
+          <button type="button" class="btn btn-secondary">Tab Here to Test</button>
+          <input type="text" class="input force-focus" value="Focused input" aria-label="Focused input example" style="max-width:220px;" />
+        </div>
+      `;
+
+      document.getElementById('reduce-motion-toggle').addEventListener('change', (e) => {
+        state.reducedMotion = e.target.checked;
+        renderMotion();
+      });
+      document.getElementById('toggle-motion-btn').addEventListener('click', () => {
+        state.moved = !state.moved;
+        renderMotion();
+      });
+    }
+
+    function applyThemeAndControls() {
+      document.documentElement.setAttribute('data-theme', state.theme);
+      document.querySelectorAll('[data-theme-opt]').forEach((btn) => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.themeOpt === state.theme));
+      });
+      document.querySelectorAll('[data-plat]').forEach((btn) => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.plat === state.platform));
+      });
+    }
+
+    function selectTab(tabName) {
+      state.tab = tabName;
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        const selected = btn.id === `tab-${tabName}`;
+        btn.setAttribute('aria-selected', String(selected));
+        btn.tabIndex = selected ? 0 : -1;
+      });
+      document.querySelectorAll('.panel').forEach((panel) => {
+        panel.hidden = panel.id !== `panel-${tabName}`;
+      });
+    }
+
+    function renderAll() {
+      applyThemeAndControls();
+      if (!state.lightTokens || !state.darkTokens) return;
+      renderSpecimen();
+      renderColors();
+      renderTypography();
+      renderLayout();
+      renderMotion();
+      document.getElementById('token-count').textContent = `${Object.keys(state.lightTokens).length} tokens loaded`;
+    }
+
+    document.addEventListener('click', (e) => {
+      const copyEl = e.target.closest('[data-copy]');
+      if (copyEl) {
+        copyToClipboard(copyEl.dataset.copy);
+        return;
+      }
+      const themeBtn = e.target.closest('[data-theme-opt]');
+      if (themeBtn) {
+        state.theme = themeBtn.dataset.themeOpt;
+        renderAll();
+        return;
+      }
+      const platBtn = e.target.closest('[data-plat]');
+      if (platBtn) {
+        state.platform = platBtn.dataset.plat;
+        renderAll();
+        return;
+      }
+      const tabBtn = e.target.closest('.tab-btn');
+      if (tabBtn) {
+        selectTab(tabBtn.id.replace('tab-', ''));
+      }
+    });
+
+    // Keyboard arrow navigation for accessible ARIA tabs
+    const tabs = Array.from(document.querySelectorAll('.tab-btn'));
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('keydown', (e) => {
+        let nextIndex = null;
+        if (e.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+        if (e.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
+        if (e.key === 'Home') nextIndex = 0;
+        if (e.key === 'End') nextIndex = tabs.length - 1;
+        if (nextIndex !== null) {
+          e.preventDefault();
+          tabs[nextIndex].focus();
+          selectTab(tabs[nextIndex].id.replace('tab-', ''));
+        }
+      });
+    });
+
+    async function init() {
+      try {
+        const [lightRes, darkRes] = await Promise.all([
+          fetch('./tokens-light.json'),
+          fetch('./tokens-dark.json'),
+        ]);
+        if (!lightRes.ok || !darkRes.ok) {
+          throw new Error(`HTTP ${lightRes.status} / ${darkRes.status}`);
+        }
+        state.lightTokens = await lightRes.json();
+        state.darkTokens = await darkRes.json();
+        renderAll();
+      } catch (err) {
+        const box = document.getElementById('load-error');
+        box.hidden = false;
+        box.textContent = `Could not load design token JSON files (${err.message}). Run "npm run build:site" and serve _site/ over HTTP.`;
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
