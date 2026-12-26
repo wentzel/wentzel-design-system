@@ -1264,21 +1264,45 @@
       }
     }
 
-    function replayMotionCard(card) {
+    function syncPlayAllButton() {
+      const playBtn = document.getElementById('toggle-motion-btn');
+      if (playBtn) {
+        playBtn.textContent = state.moved ? '← Play Back' : 'Play All →';
+      }
+    }
+
+    function setTrackPosition(card, moved) {
       const runner = card.querySelector('.motion-runner');
       const puck = card.querySelector('.motion-puck');
+      const btn = card.querySelector('.motion-demo-btn');
       if (!runner) return;
-      const rawMs = Number(card.dataset.rawMs);
-      const activeMs = state.reducedMotion ? 0 : rawMs;
 
-      runner.style.transitionDuration = '0ms';
-      runner.classList.remove('moved');
-      if (puck) puck.textContent = '▸';
-      // Force reflow so the browser commits the Start position before animating to End.
-      void runner.offsetWidth;
+      const rawMs = Number(card.dataset.rawMs);
+      const name = card.dataset.motionName;
+      const activeMs = state.reducedMotion ? 0 : rawMs;
       runner.style.transitionDuration = `${activeMs}ms`;
-      runner.classList.add('moved');
-      if (puck) puck.textContent = '◂';
+      runner.classList.toggle('moved', moved);
+      if (puck) puck.textContent = moved ? '◂' : '▸';
+      if (btn) {
+        btn.setAttribute(
+          'aria-label',
+          `Play ${name} (${rawMs}ms) ${moved ? 'back to start' : 'to end'}`,
+        );
+      }
+    }
+
+    function toggleMotionCard(card) {
+      const runner = card.querySelector('.motion-runner');
+      if (!runner) return;
+      const nextMoved = !runner.classList.contains('moved');
+      setTrackPosition(card, nextMoved);
+
+      const runners = Array.from(document.querySelectorAll('#panel-motion .motion-runner'));
+      const allMoved = runners.every((el) => el.classList.contains('moved'));
+      const allStart = runners.every((el) => !el.classList.contains('moved'));
+      if (allMoved) state.moved = true;
+      else if (allStart) state.moved = false;
+      syncPlayAllButton();
     }
 
     function renderMotion() {
@@ -1302,7 +1326,7 @@
               <span class="motion-dur-label mono" style="color:var(--wds-semantic-color-text-secondary);">${activeMs}ms${state.reducedMotion && rawMs > 0 ? ' (reduced)' : ''}</span>
             </div>
             <p class="motion-hint">${escapeHtml(hints[name])}</p>
-            <button type="button" class="motion-demo-btn" aria-label="Replay ${escapeHtml(name)} (${rawMs}ms) animation">
+            <button type="button" class="motion-demo-btn" aria-label="Play ${escapeHtml(name)} (${rawMs}ms) ${state.moved ? 'back to start' : 'to end'}">
               <span class="motion-stage" aria-hidden="true">
                 <span class="motion-guide"></span>
                 <span class="motion-lane">
@@ -1313,7 +1337,7 @@
               </span>
               <span class="motion-scale mono" aria-hidden="true">
                 <span>Start</span>
-                <span>Click track to replay</span>
+                <span>Click track to play</span>
                 <span>End</span>
               </span>
             </button>
@@ -1357,18 +1381,16 @@
 
       document.getElementById('toggle-motion-btn').addEventListener('click', () => {
         state.moved = !state.moved;
-        document.querySelectorAll('#panel-motion .motion-runner').forEach((runner) => {
-          runner.classList.toggle('moved', state.moved);
-          const puck = runner.querySelector('.motion-puck');
-          if (puck) puck.textContent = state.moved ? '◂' : '▸';
+        document.querySelectorAll('#panel-motion [data-motion-name]').forEach((card) => {
+          setTrackPosition(card, state.moved);
         });
-        updateMotionDurations();
+        syncPlayAllButton();
       });
 
       document.querySelectorAll('#panel-motion .motion-demo-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           const card = btn.closest('[data-motion-name]');
-          if (card) replayMotionCard(card);
+          if (card) toggleMotionCard(card);
         });
       });
     }
