@@ -1,0 +1,40 @@
+{
+  "name": "wentzel-design-system",
+  "version": "0.1.0",
+  "description": "Cross-platform accessible design system and W3C DTCG design tokens for Web, iOS, and Android.",
+  "type": "module",
+  "private": false,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wentzel/wentzel-design-system.git"
+  },
+  "exports": {
+    "./web/css": "./dist/web/tokens.css",
+    "./web/tokens": {
+      "types": "./dist/web/tokens.d.ts",
+      "default": "./dist/web/tokens.js"
+    },
+    "./web/light.json": "./dist/web/tokens-light.json",
+    "./web/dark.json": "./dist/web/tokens-dark.json"
+  },
+  "files": [
+    "dist",
+    "tokens",
+    "docs",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build-tokens.mjs",
+    "check:contrast": "node scripts/check-contrast.mjs",
+    "test": "npm run build && npm run check:contrast",
+    "clean": "rm -rf dist"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "style-dictionary": "^5.8.1"
+  }
+}

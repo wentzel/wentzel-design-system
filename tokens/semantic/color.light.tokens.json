@@ -1,0 +1,41 @@
+{
+  "semantic": {
+    "color": {
+      "$type": "color",
+      "bg": {
+        "canvas": { "$value": "{color.neutral.0}", "$description": "Primary page or screen background." },
+        "surface": { "$value": "{color.neutral.50}", "$description": "Cards, sheets, and secondary surfaces." },
+        "surfaceRaised": { "$value": "{color.neutral.0}", "$description": "Modals, popovers, and menus with elevation." },
+        "surfaceMuted": { "$value": "{color.neutral.100}", "$description": "Subtle fills such as code blocks or table headers." }
+      },
+      "text": {
+        "primary": { "$value": "{color.neutral.900}", "$description": "Primary body and heading text (WCAG AAA on canvas)." },
+        "secondary": { "$value": "{color.neutral.600}", "$description": "Supporting text and metadata (WCAG AA+ on canvas/surface)." },
+        "inverse": { "$value": "{color.neutral.0}", "$description": "Text on dark or solid accent surfaces." },
+        "link": { "$value": "{color.blue.600}", "$description": "Inline link color (never rely on color alone; keep underline)." }
+      },
+      "border": {
+        "subtle": { "$value": "{color.neutral.200}", "$description": "Decorative dividers only; do not use alone for interactive boundaries." },
+        "strong": { "$value": "{color.neutral.500}", "$description": "Interactive control boundaries (inputs, checkboxes) meeting WCAG 1.4.11 3:1." }
+      },
+      "action": {
+        "primary": { "$value": "{color.blue.600}", "$description": "Primary interactive action fill." },
+        "primaryHover": { "$value": "{color.blue.700}", "$description": "Hover/pressed state for primary action." },
+        "onPrimary": { "$value": "{color.neutral.0}", "$description": "Text/icon on primary action fill." }
+      },
+      "focus": {
+        "ring": { "$value": "{color.blue.600}", "$description": "High-contrast keyboard/accessibility focus indicator." }
+      },
+      "status": {
+        "success": { "$value": "{color.green.600}" },
+        "successBg": { "$value": "{color.green.50}" },
+        "warning": { "$value": "{color.amber.700}" },
+        "warningBg": { "$value": "{color.amber.50}" },
+        "danger": { "$value": "{color.red.600}" },
+        "dangerBg": { "$value": "{color.red.50}" },
+        "info": { "$value": "{color.sky.600}" },
+        "infoBg": { "$value": "{color.sky.50}" }
+      }
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "semantic": {
+    "color": {
+      "$type": "color",
+      "bg": {
+        "canvas": { "$value": "{color.neutral.950}", "$description": "Primary page or screen background in dark mode." },
+        "surface": { "$value": "{color.neutral.900}", "$description": "Cards, sheets, and secondary surfaces in dark mode." },
+        "surfaceRaised": { "$value": "{color.neutral.800}", "$description": "Modals, popovers, and menus in dark mode." },
+        "surfaceMuted": { "$value": "{color.neutral.800}", "$description": "Subtle fills such as code blocks or table headers." }
+      },
+      "text": {
+        "primary": { "$value": "{color.neutral.50}", "$description": "Primary body and heading text in dark mode (WCAG AAA on canvas)." },
+        "secondary": { "$value": "{color.neutral.300}", "$description": "Supporting text and metadata in dark mode (WCAG AA+ on canvas/surface)." },
+        "inverse": { "$value": "{color.neutral.950}", "$description": "Text on light or bright accent surfaces." },
+        "link": { "$value": "{color.blue.300}", "$description": "Inline link color in dark mode (never rely on color alone; keep underline)." }
+      },
+      "border": {
+        "subtle": { "$value": "{color.neutral.700}", "$description": "Decorative dividers only; do not use alone for interactive boundaries." },
+        "strong": { "$value": "{color.neutral.400}", "$description": "Interactive control boundaries meeting WCAG 1.4.11 3:1 in dark mode." }
+      },
+      "action": {
+        "primary": { "$value": "{color.blue.400}", "$description": "Primary interactive action fill in dark mode." },
+        "primaryHover": { "$value": "{color.blue.300}", "$description": "Hover/pressed state for primary action in dark mode." },
+        "onPrimary": { "$value": "{color.neutral.950}", "$description": "Text/icon on primary action fill in dark mode." }
+      },
+      "focus": {
+        "ring": { "$value": "{color.blue.300}", "$description": "High-contrast focus indicator in dark mode." }
+      },
+      "status": {
+        "success": { "$value": "{color.green.300}" },
+        "successBg": { "$value": "{color.green.900}" },
+        "warning": { "$value": "{color.amber.300}" },
+        "warningBg": { "$value": "{color.amber.900}" },
+        "danger": { "$value": "{color.red.300}" },
+        "dangerBg": { "$value": "{color.red.900}" },
+        "info": { "$value": "{color.sky.300}" },
+        "infoBg": { "$value": "{color.sky.900}" }
+      }
+    }
+  }
+}

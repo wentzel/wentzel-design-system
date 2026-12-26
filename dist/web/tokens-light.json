@@ -1,0 +1,1121 @@
+{
+  "color.neutral.0": {
+    "value": "#FFFFFF",
+    "type": "color",
+    "description": null,
+    "cssVar": "--wds-color-neutral-0"
+  },
+  "color.neutral.50": {
+    "value": "#F8FAFC",
+    "type": "color",
+    "description": null,
+    "cssVar": "--wds-color-neutral-50"
+  },
+  "color.neutral.100": {
+    "value": "#F1F5F9",
+    "type": "color",
+    "description": null,
+    "cssVar": "--wds-color-neutral-100"
+  },
+  "color.neutral.200": {
+    "value": "#E2E8F0",
+    "type": "color",
+    "description": null,
+    "cssVar": "--wds-color-neutral-200"
+  },
+  "color.neutral.300": {
+    "value": "#CBD5E1",
+    "type": "color",
+    "description": null,
+    "cssVar": "--wds-color-neutral-300"
+  },
+  "color.neutral.400": {
+    "value": "#94A3B8",
+    "type": "color",
+    "description": null,
+    "cssVar": "--wds-color-neutral-400"
+  },
+  "color.neutral.500": {
+    "value": "#64748B",
+    "type": "color",
+    "description": null,
+    "cssVar": "--wds-color-neutral-500"
+  },
+  "color.neutral.600": {
+    "value": "#475569",
+    "type": "color",
+    "description": null,
+    "cssVar": "--wds-color-neutral-600"
+  },
+  "color.neutral.700": {
+    "value": "#334155",
+    "type": "color",
+    "description": null,
+    "cssVar": "--wds-color-neutral-700"
+  },
+  "color.neutral.800": {
+    "value": "#1E293B",
+    "type": "color",
+    "description": null,
+    "cssVar": "--wds-color-neutral-800"
+  },
+  "color.neutral.900": {
+    "value": "#0F172A",
+    "type": "color",
+    "description": null,
+    "cssVar": "--wds-color-neutral-900"
+  },
+  "color.neutral.950": {
+    "value": "#020617",
+    "type": "color",
+    "description": null,
+    "cssVar": "--wds-color-neutral-950"
+  },
+  "color.blue.50": {
+    "value": "#EFF6FF",
+    "type": "color",
+    "description": null,
+    "cssVar": "--wds-color-blue-50"
+  },
+  "color.blue.100": {
+    "value": "#DBEAFE",
+    "type": "color",
+    "description": null,
+    "cssVar": "--wds-color-blue-100"
+  },
+  "color.blue.200": {
+    "value": "#BFDBFE",
+    "type": "color",
+    "description": null,
+    "cssVar": "--wds-color-blue-200"
+  },
+  "color.blue.300": {
+    "value": "#93C5FD",
+    "type": "color",
+    "description": null,
+    "cssVar": "--wds-color-blue-300"
+  },
+  "color.blue.400": {
+    "value": "#60A5FA",
+    "type": "color",
+    "description": null,
+    "cssVar": "--wds-color-blue-400"
+  },
+  "color.blue.500": {
+    "value": "#2563EB",
+    "type": "color",
+    "description": null,
+    "cssVar": "--wds-color-blue-500"
+  },
+  "color.blue.600": {
+    "value": "#1D4ED8",
+    "type": "color",
+    "description": null,
+    "cssVar": "--wds-color-blue-600"
+  },
+  "color.blue.700": {
+    "value": "#1E40AF",
+    "type": "color",
+    "description": null,
+    "cssVar": "--wds-color-blue-700"
+  },
+  "color.blue.800": {
+    "value": "#1E3A8A",
+    "type": "color",
+    "description": null,
+    "cssVar": "--wds-color-blue-800"
+  },
+  "color.blue.900": {
+    "value": "#172554",
+    "type": "color",
+    "description": null,
+    "cssVar": "--wds-color-blue-900"
+  },
+  "color.green.50": {
+    "value": "#ECFDF5",
+    "type": "color",
+    "description": null,
+    "cssVar": "--wds-color-green-50"
+  },
+  "color.green.100": {
+    "value": "#D1FAE5",
+    "type": "color",
+    "description": null,
+    "cssVar": "--wds-color-green-100"
+  },
+  "color.green.300": {
+    "value": "#6EE7B7",
+    "type": "color",
+    "description": null,
+    "cssVar": "--wds-color-green-300"
+  },
+  "color.green.400": {
+    "value": "#34D399",
+    "type": "color",
+    "description": null,
+    "cssVar": "--wds-color-green-400"
+  },
+  "color.green.600": {
+    "value": "#047857",
+    "type": "color",
+    "description": null,
+    "cssVar": "--wds-color-green-600"
+  },
+  "color.green.700": {
+    "value": "#065F46",
+    "type": "color",
+    "description": null,
+    "cssVar": "--wds-color-green-700"
+  },
+  "color.green.800": {
+    "value": "#064E3B",
+    "type": "color",
+    "description": null,
+    "cssVar": "--wds-color-green-800"
+  },
+  "color.green.900": {
+    "value": "#022C22",
+    "type": "color",
+    "description": null,
+    "cssVar": "--wds-color-green-900"
+  },
+  "color.amber.50": {
+    "value": "#FFFBEB",
+    "type": "color",
+    "description": null,
+    "cssVar": "--wds-color-amber-50"
+  },
+  "color.amber.100": {
+    "value": "#FEF3C7",
+    "type": "color",
+    "description": null,
+    "cssVar": "--wds-color-amber-100"
+  },
+  "color.amber.300": {
+    "value": "#FCD34D",
+    "type": "color",
+    "description": null,
+    "cssVar": "--wds-color-amber-300"
+  },
+  "color.amber.400": {
+    "value": "#FBBF24",
+    "type": "color",
+    "description": null,
+    "cssVar": "--wds-color-amber-400"
+  },
+  "color.amber.600": {
+    "value": "#B45309",
+    "type": "color",
+    "description": null,
+    "cssVar": "--wds-color-amber-600"
+  },
+  "color.amber.700": {
+    "value": "#92400E",
+    "type": "color",
+    "description": null,
+    "cssVar": "--wds-color-amber-700"
+  },
+  "color.amber.800": {
+    "value": "#78350F",
+    "type": "color",
+    "description": null,
+    "cssVar": "--wds-color-amber-800"
+  },
+  "color.amber.900": {
+    "value": "#451A03",
+    "type": "color",
+    "description": null,
+    "cssVar": "--wds-color-amber-900"
+  },
+  "color.red.50": {
+    "value": "#FEF2F2",
+    "type": "color",
+    "description": null,
+    "cssVar": "--wds-color-red-50"
+  },
+  "color.red.100": {
+    "value": "#FEE2E2",
+    "type": "color",
+    "description": null,
+    "cssVar": "--wds-color-red-100"
+  },
+  "color.red.300": {
+    "value": "#FCA5A5",
+    "type": "color",
+    "description": null,
+    "cssVar": "--wds-color-red-300"
+  },
+  "color.red.400": {
+    "value": "#F87171",
+    "type": "color",
+    "description": null,
+    "cssVar": "--wds-color-red-400"
+  },
+  "color.red.600": {
+    "value": "#B91C1C",
+    "type": "color",
+    "description": null,
+    "cssVar": "--wds-color-red-600"
+  },
+  "color.red.700": {
+    "value": "#991B1B",
+    "type": "color",
+    "description": null,
+    "cssVar": "--wds-color-red-700"
+  },
+  "color.red.800": {
+    "value": "#7F1D1D",
+    "type": "color",
+    "description": null,
+    "cssVar": "--wds-color-red-800"
+  },
+  "color.red.900": {
+    "value": "#450A0A",
+    "type": "color",
+    "description": null,
+    "cssVar": "--wds-color-red-900"
+  },
+  "color.sky.50": {
+    "value": "#F0F9FF",
+    "type": "color",
+    "description": null,
+    "cssVar": "--wds-color-sky-50"
+  },
+  "color.sky.100": {
+    "value": "#E0F2FE",
+    "type": "color",
+    "description": null,
+    "cssVar": "--wds-color-sky-100"
+  },
+  "color.sky.300": {
+    "value": "#7DD3FC",
+    "type": "color",
+    "description": null,
+    "cssVar": "--wds-color-sky-300"
+  },
+  "color.sky.400": {
+    "value": "#38BDF8",
+    "type": "color",
+    "description": null,
+    "cssVar": "--wds-color-sky-400"
+  },
+  "color.sky.600": {
+    "value": "#0369A1",
+    "type": "color",
+    "description": null,
+    "cssVar": "--wds-color-sky-600"
+  },
+  "color.sky.700": {
+    "value": "#075985",
+    "type": "color",
+    "description": null,
+    "cssVar": "--wds-color-sky-700"
+  },
+  "color.sky.800": {
+    "value": "#0C4A6E",
+    "type": "color",
+    "description": null,
+    "cssVar": "--wds-color-sky-800"
+  },
+  "color.sky.900": {
+    "value": "#082F49",
+    "type": "color",
+    "description": null,
+    "cssVar": "--wds-color-sky-900"
+  },
+  "elevation.none": {
+    "value": {
+      "color": "rgba(15, 23, 42, 0)",
+      "offsetX": "0px",
+      "offsetY": "0px",
+      "blur": "0px",
+      "spread": "0px"
+    },
+    "type": "shadow",
+    "description": null,
+    "cssVar": "--wds-elevation-none"
+  },
+  "elevation.sm": {
+    "value": {
+      "color": "rgba(15, 23, 42, 0.08)",
+      "offsetX": "0px",
+      "offsetY": "1px",
+      "blur": "2px",
+      "spread": "0px"
+    },
+    "type": "shadow",
+    "description": null,
+    "cssVar": "--wds-elevation-sm"
+  },
+  "elevation.md": {
+    "value": {
+      "color": "rgba(15, 23, 42, 0.12)",
+      "offsetX": "0px",
+      "offsetY": "4px",
+      "blur": "12px",
+      "spread": "0px"
+    },
+    "type": "shadow",
+    "description": null,
+    "cssVar": "--wds-elevation-md"
+  },
+  "elevation.lg": {
+    "value": {
+      "color": "rgba(15, 23, 42, 0.16)",
+      "offsetX": "0px",
+      "offsetY": "12px",
+      "blur": "24px",
+      "spread": "-4px"
+    },
+    "type": "shadow",
+    "description": null,
+    "cssVar": "--wds-elevation-lg"
+  },
+  "motion.duration.instant": {
+    "value": "0ms",
+    "type": "duration",
+    "description": null,
+    "cssVar": "--wds-motion-duration-instant"
+  },
+  "motion.duration.fast": {
+    "value": "120ms",
+    "type": "duration",
+    "description": null,
+    "cssVar": "--wds-motion-duration-fast"
+  },
+  "motion.duration.normal": {
+    "value": "200ms",
+    "type": "duration",
+    "description": null,
+    "cssVar": "--wds-motion-duration-normal"
+  },
+  "motion.duration.slow": {
+    "value": "320ms",
+    "type": "duration",
+    "description": null,
+    "cssVar": "--wds-motion-duration-slow"
+  },
+  "motion.easing.standard": {
+    "value": [
+      0.2,
+      0,
+      0,
+      1
+    ],
+    "type": "cubicBezier",
+    "description": null,
+    "cssVar": "--wds-motion-easing-standard"
+  },
+  "motion.easing.decelerate": {
+    "value": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "type": "cubicBezier",
+    "description": null,
+    "cssVar": "--wds-motion-easing-decelerate"
+  },
+  "motion.easing.accelerate": {
+    "value": [
+      0.3,
+      0,
+      1,
+      1
+    ],
+    "type": "cubicBezier",
+    "description": null,
+    "cssVar": "--wds-motion-easing-accelerate"
+  },
+  "space.0": {
+    "value": "0px",
+    "type": "dimension",
+    "description": null,
+    "cssVar": "--wds-space-0"
+  },
+  "space.1": {
+    "value": "4px",
+    "type": "dimension",
+    "description": null,
+    "cssVar": "--wds-space-1"
+  },
+  "space.2": {
+    "value": "8px",
+    "type": "dimension",
+    "description": null,
+    "cssVar": "--wds-space-2"
+  },
+  "space.3": {
+    "value": "12px",
+    "type": "dimension",
+    "description": null,
+    "cssVar": "--wds-space-3"
+  },
+  "space.4": {
+    "value": "16px",
+    "type": "dimension",
+    "description": null,
+    "cssVar": "--wds-space-4"
+  },
+  "space.5": {
+    "value": "20px",
+    "type": "dimension",
+    "description": null,
+    "cssVar": "--wds-space-5"
+  },
+  "space.6": {
+    "value": "24px",
+    "type": "dimension",
+    "description": null,
+    "cssVar": "--wds-space-6"
+  },
+  "space.8": {
+    "value": "32px",
+    "type": "dimension",
+    "description": null,
+    "cssVar": "--wds-space-8"
+  },
+  "space.10": {
+    "value": "40px",
+    "type": "dimension",
+    "description": null,
+    "cssVar": "--wds-space-10"
+  },
+  "space.12": {
+    "value": "48px",
+    "type": "dimension",
+    "description": null,
+    "cssVar": "--wds-space-12"
+  },
+  "space.16": {
+    "value": "64px",
+    "type": "dimension",
+    "description": null,
+    "cssVar": "--wds-space-16"
+  },
+  "radius.none": {
+    "value": "0px",
+    "type": "dimension",
+    "description": null,
+    "cssVar": "--wds-radius-none"
+  },
+  "radius.sm": {
+    "value": "4px",
+    "type": "dimension",
+    "description": null,
+    "cssVar": "--wds-radius-sm"
+  },
+  "radius.md": {
+    "value": "8px",
+    "type": "dimension",
+    "description": null,
+    "cssVar": "--wds-radius-md"
+  },
+  "radius.lg": {
+    "value": "12px",
+    "type": "dimension",
+    "description": null,
+    "cssVar": "--wds-radius-lg"
+  },
+  "radius.xl": {
+    "value": "16px",
+    "type": "dimension",
+    "description": null,
+    "cssVar": "--wds-radius-xl"
+  },
+  "radius.full": {
+    "value": "9999px",
+    "type": "dimension",
+    "description": null,
+    "cssVar": "--wds-radius-full"
+  },
+  "borderWidth.none": {
+    "value": "0px",
+    "type": "dimension",
+    "description": null,
+    "cssVar": "--wds-border-width-none"
+  },
+  "borderWidth.thin": {
+    "value": "1px",
+    "type": "dimension",
+    "description": null,
+    "cssVar": "--wds-border-width-thin"
+  },
+  "borderWidth.medium": {
+    "value": "2px",
+    "type": "dimension",
+    "description": null,
+    "cssVar": "--wds-border-width-medium"
+  },
+  "borderWidth.thick": {
+    "value": "3px",
+    "type": "dimension",
+    "description": null,
+    "cssVar": "--wds-border-width-thick"
+  },
+  "targetSize.min": {
+    "value": "24px",
+    "type": "dimension",
+    "description": "WCAG 2.2 AA (SC 2.5.8) minimum target size.",
+    "cssVar": "--wds-target-size-min"
+  },
+  "targetSize.ios": {
+    "value": "44px",
+    "type": "dimension",
+    "description": "Apple HIG minimum recommended touch target (44x44pt).",
+    "cssVar": "--wds-target-size-ios"
+  },
+  "targetSize.android": {
+    "value": "48px",
+    "type": "dimension",
+    "description": "Material Design / Android minimum recommended touch target (48x48dp).",
+    "cssVar": "--wds-target-size-android"
+  },
+  "targetSize.comfortable": {
+    "value": "44px",
+    "type": "dimension",
+    "description": "Recommended cross-platform default minimum target size.",
+    "cssVar": "--wds-target-size-comfortable"
+  },
+  "font.family.sans": {
+    "value": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+    "type": "fontFamily",
+    "description": "Platform-native sans-serif stack (SF Pro on iOS/macOS, Roboto on Android).",
+    "cssVar": "--wds-font-family-sans"
+  },
+  "font.family.mono": {
+    "value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", monospace",
+    "type": "fontFamily",
+    "description": "Platform-native monospace stack for code and tabular values.",
+    "cssVar": "--wds-font-family-mono"
+  },
+  "font.weight.regular": {
+    "value": 400,
+    "type": "fontWeight",
+    "description": null,
+    "cssVar": "--wds-font-weight-regular"
+  },
+  "font.weight.medium": {
+    "value": 500,
+    "type": "fontWeight",
+    "description": null,
+    "cssVar": "--wds-font-weight-medium"
+  },
+  "font.weight.semibold": {
+    "value": 600,
+    "type": "fontWeight",
+    "description": null,
+    "cssVar": "--wds-font-weight-semibold"
+  },
+  "font.weight.bold": {
+    "value": 700,
+    "type": "fontWeight",
+    "description": null,
+    "cssVar": "--wds-font-weight-bold"
+  },
+  "font.size.xs": {
+    "value": "12px",
+    "type": "dimension",
+    "description": "Minimum recommended size for secondary metadata/captions.",
+    "cssVar": "--wds-font-size-xs"
+  },
+  "font.size.sm": {
+    "value": "14px",
+    "type": "dimension",
+    "description": "Compact body copy and labels.",
+    "cssVar": "--wds-font-size-sm"
+  },
+  "font.size.md": {
+    "value": "16px",
+    "type": "dimension",
+    "description": "Default readable body size.",
+    "cssVar": "--wds-font-size-md"
+  },
+  "font.size.lg": {
+    "value": "18px",
+    "type": "dimension",
+    "description": null,
+    "cssVar": "--wds-font-size-lg"
+  },
+  "font.size.xl": {
+    "value": "20px",
+    "type": "dimension",
+    "description": null,
+    "cssVar": "--wds-font-size-xl"
+  },
+  "font.size.2xl": {
+    "value": "24px",
+    "type": "dimension",
+    "description": null,
+    "cssVar": "--wds-font-size-2xl"
+  },
+  "font.size.3xl": {
+    "value": "30px",
+    "type": "dimension",
+    "description": null,
+    "cssVar": "--wds-font-size-3xl"
+  },
+  "font.size.4xl": {
+    "value": "36px",
+    "type": "dimension",
+    "description": null,
+    "cssVar": "--wds-font-size-4xl"
+  },
+  "font.lineHeight.tight": {
+    "value": 1.2,
+    "type": "number",
+    "description": null,
+    "cssVar": "--wds-font-line-height-tight"
+  },
+  "font.lineHeight.snug": {
+    "value": 1.35,
+    "type": "number",
+    "description": null,
+    "cssVar": "--wds-font-line-height-snug"
+  },
+  "font.lineHeight.normal": {
+    "value": 1.5,
+    "type": "number",
+    "description": null,
+    "cssVar": "--wds-font-line-height-normal"
+  },
+  "font.lineHeight.relaxed": {
+    "value": 1.65,
+    "type": "number",
+    "description": null,
+    "cssVar": "--wds-font-line-height-relaxed"
+  },
+  "font.letterSpacing.tight": {
+    "value": "-0.02em",
+    "type": "dimension",
+    "description": null,
+    "cssVar": "--wds-font-letter-spacing-tight"
+  },
+  "font.letterSpacing.normal": {
+    "value": "0em",
+    "type": "dimension",
+    "description": null,
+    "cssVar": "--wds-font-letter-spacing-normal"
+  },
+  "font.letterSpacing.wide": {
+    "value": "0.02em",
+    "type": "dimension",
+    "description": null,
+    "cssVar": "--wds-font-letter-spacing-wide"
+  },
+  "semantic.typography.display.fontFamily": {
+    "value": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+    "type": "fontFamily",
+    "description": null,
+    "cssVar": "--wds-semantic-typography-display-font-family"
+  },
+  "semantic.typography.display.fontSize": {
+    "value": "36px",
+    "type": "dimension",
+    "description": null,
+    "cssVar": "--wds-semantic-typography-display-font-size"
+  },
+  "semantic.typography.display.fontWeight": {
+    "value": 700,
+    "type": "fontWeight",
+    "description": null,
+    "cssVar": "--wds-semantic-typography-display-font-weight"
+  },
+  "semantic.typography.display.lineHeight": {
+    "value": 1.2,
+    "type": "number",
+    "description": null,
+    "cssVar": "--wds-semantic-typography-display-line-height"
+  },
+  "semantic.typography.display.letterSpacing": {
+    "value": "-0.02em",
+    "type": "dimension",
+    "description": null,
+    "cssVar": "--wds-semantic-typography-display-letter-spacing"
+  },
+  "semantic.typography.heading1.fontFamily": {
+    "value": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+    "type": "fontFamily",
+    "description": null,
+    "cssVar": "--wds-semantic-typography-heading1-font-family"
+  },
+  "semantic.typography.heading1.fontSize": {
+    "value": "30px",
+    "type": "dimension",
+    "description": null,
+    "cssVar": "--wds-semantic-typography-heading1-font-size"
+  },
+  "semantic.typography.heading1.fontWeight": {
+    "value": 700,
+    "type": "fontWeight",
+    "description": null,
+    "cssVar": "--wds-semantic-typography-heading1-font-weight"
+  },
+  "semantic.typography.heading1.lineHeight": {
+    "value": 1.2,
+    "type": "number",
+    "description": null,
+    "cssVar": "--wds-semantic-typography-heading1-line-height"
+  },
+  "semantic.typography.heading1.letterSpacing": {
+    "value": "-0.02em",
+    "type": "dimension",
+    "description": null,
+    "cssVar": "--wds-semantic-typography-heading1-letter-spacing"
+  },
+  "semantic.typography.heading2.fontFamily": {
+    "value": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+    "type": "fontFamily",
+    "description": null,
+    "cssVar": "--wds-semantic-typography-heading2-font-family"
+  },
+  "semantic.typography.heading2.fontSize": {
+    "value": "24px",
+    "type": "dimension",
+    "description": null,
+    "cssVar": "--wds-semantic-typography-heading2-font-size"
+  },
+  "semantic.typography.heading2.fontWeight": {
+    "value": 600,
+    "type": "fontWeight",
+    "description": null,
+    "cssVar": "--wds-semantic-typography-heading2-font-weight"
+  },
+  "semantic.typography.heading2.lineHeight": {
+    "value": 1.35,
+    "type": "number",
+    "description": null,
+    "cssVar": "--wds-semantic-typography-heading2-line-height"
+  },
+  "semantic.typography.heading2.letterSpacing": {
+    "value": "-0.02em",
+    "type": "dimension",
+    "description": null,
+    "cssVar": "--wds-semantic-typography-heading2-letter-spacing"
+  },
+  "semantic.typography.heading3.fontFamily": {
+    "value": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+    "type": "fontFamily",
+    "description": null,
+    "cssVar": "--wds-semantic-typography-heading3-font-family"
+  },
+  "semantic.typography.heading3.fontSize": {
+    "value": "20px",
+    "type": "dimension",
+    "description": null,
+    "cssVar": "--wds-semantic-typography-heading3-font-size"
+  },
+  "semantic.typography.heading3.fontWeight": {
+    "value": 600,
+    "type": "fontWeight",
+    "description": null,
+    "cssVar": "--wds-semantic-typography-heading3-font-weight"
+  },
+  "semantic.typography.heading3.lineHeight": {
+    "value": 1.35,
+    "type": "number",
+    "description": null,
+    "cssVar": "--wds-semantic-typography-heading3-line-height"
+  },
+  "semantic.typography.heading3.letterSpacing": {
+    "value": "0em",
+    "type": "dimension",
+    "description": null,
+    "cssVar": "--wds-semantic-typography-heading3-letter-spacing"
+  },
+  "semantic.typography.body.fontFamily": {
+    "value": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+    "type": "fontFamily",
+    "description": null,
+    "cssVar": "--wds-semantic-typography-body-font-family"
+  },
+  "semantic.typography.body.fontSize": {
+    "value": "16px",
+    "type": "dimension",
+    "description": null,
+    "cssVar": "--wds-semantic-typography-body-font-size"
+  },
+  "semantic.typography.body.fontWeight": {
+    "value": 400,
+    "type": "fontWeight",
+    "description": null,
+    "cssVar": "--wds-semantic-typography-body-font-weight"
+  },
+  "semantic.typography.body.lineHeight": {
+    "value": 1.5,
+    "type": "number",
+    "description": null,
+    "cssVar": "--wds-semantic-typography-body-line-height"
+  },
+  "semantic.typography.body.letterSpacing": {
+    "value": "0em",
+    "type": "dimension",
+    "description": null,
+    "cssVar": "--wds-semantic-typography-body-letter-spacing"
+  },
+  "semantic.typography.bodySmall.fontFamily": {
+    "value": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+    "type": "fontFamily",
+    "description": null,
+    "cssVar": "--wds-semantic-typography-body-small-font-family"
+  },
+  "semantic.typography.bodySmall.fontSize": {
+    "value": "14px",
+    "type": "dimension",
+    "description": null,
+    "cssVar": "--wds-semantic-typography-body-small-font-size"
+  },
+  "semantic.typography.bodySmall.fontWeight": {
+    "value": 400,
+    "type": "fontWeight",
+    "description": null,
+    "cssVar": "--wds-semantic-typography-body-small-font-weight"
+  },
+  "semantic.typography.bodySmall.lineHeight": {
+    "value": 1.5,
+    "type": "number",
+    "description": null,
+    "cssVar": "--wds-semantic-typography-body-small-line-height"
+  },
+  "semantic.typography.bodySmall.letterSpacing": {
+    "value": "0em",
+    "type": "dimension",
+    "description": null,
+    "cssVar": "--wds-semantic-typography-body-small-letter-spacing"
+  },
+  "semantic.typography.label.fontFamily": {
+    "value": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+    "type": "fontFamily",
+    "description": null,
+    "cssVar": "--wds-semantic-typography-label-font-family"
+  },
+  "semantic.typography.label.fontSize": {
+    "value": "14px",
+    "type": "dimension",
+    "description": null,
+    "cssVar": "--wds-semantic-typography-label-font-size"
+  },
+  "semantic.typography.label.fontWeight": {
+    "value": 500,
+    "type": "fontWeight",
+    "description": null,
+    "cssVar": "--wds-semantic-typography-label-font-weight"
+  },
+  "semantic.typography.label.lineHeight": {
+    "value": 1.35,
+    "type": "number",
+    "description": null,
+    "cssVar": "--wds-semantic-typography-label-line-height"
+  },
+  "semantic.typography.label.letterSpacing": {
+    "value": "0em",
+    "type": "dimension",
+    "description": null,
+    "cssVar": "--wds-semantic-typography-label-letter-spacing"
+  },
+  "semantic.typography.caption.fontFamily": {
+    "value": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+    "type": "fontFamily",
+    "description": null,
+    "cssVar": "--wds-semantic-typography-caption-font-family"
+  },
+  "semantic.typography.caption.fontSize": {
+    "value": "12px",
+    "type": "dimension",
+    "description": null,
+    "cssVar": "--wds-semantic-typography-caption-font-size"
+  },
+  "semantic.typography.caption.fontWeight": {
+    "value": 400,
+    "type": "fontWeight",
+    "description": null,
+    "cssVar": "--wds-semantic-typography-caption-font-weight"
+  },
+  "semantic.typography.caption.lineHeight": {
+    "value": 1.5,
+    "type": "number",
+    "description": null,
+    "cssVar": "--wds-semantic-typography-caption-line-height"
+  },
+  "semantic.typography.caption.letterSpacing": {
+    "value": "0.02em",
+    "type": "dimension",
+    "description": null,
+    "cssVar": "--wds-semantic-typography-caption-letter-spacing"
+  },
+  "semantic.typography.code.fontFamily": {
+    "value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", monospace",
+    "type": "fontFamily",
+    "description": null,
+    "cssVar": "--wds-semantic-typography-code-font-family"
+  },
+  "semantic.typography.code.fontSize": {
+    "value": "14px",
+    "type": "dimension",
+    "description": null,
+    "cssVar": "--wds-semantic-typography-code-font-size"
+  },
+  "semantic.typography.code.fontWeight": {
+    "value": 400,
+    "type": "fontWeight",
+    "description": null,
+    "cssVar": "--wds-semantic-typography-code-font-weight"
+  },
+  "semantic.typography.code.lineHeight": {
+    "value": 1.65,
+    "type": "number",
+    "description": null,
+    "cssVar": "--wds-semantic-typography-code-line-height"
+  },
+  "semantic.typography.code.letterSpacing": {
+    "value": "0em",
+    "type": "dimension",
+    "description": null,
+    "cssVar": "--wds-semantic-typography-code-letter-spacing"
+  },
+  "semantic.focus.width": {
+    "value": "2px",
+    "type": "dimension",
+    "description": null,
+    "cssVar": "--wds-semantic-focus-width"
+  },
+  "semantic.focus.offset": {
+    "value": "2px",
+    "type": "dimension",
+    "description": null,
+    "cssVar": "--wds-semantic-focus-offset"
+  },
+  "semantic.color.bg.canvas": {
+    "value": "#FFFFFF",
+    "type": "color",
+    "description": "Primary page or screen background.",
+    "cssVar": "--wds-semantic-color-bg-canvas"
+  },
+  "semantic.color.bg.surface": {
+    "value": "#F8FAFC",
+    "type": "color",
+    "description": "Cards, sheets, and secondary surfaces.",
+    "cssVar": "--wds-semantic-color-bg-surface"
+  },
+  "semantic.color.bg.surfaceRaised": {
+    "value": "#FFFFFF",
+    "type": "color",
+    "description": "Modals, popovers, and menus with elevation.",
+    "cssVar": "--wds-semantic-color-bg-surface-raised"
+  },
+  "semantic.color.bg.surfaceMuted": {
+    "value": "#F1F5F9",
+    "type": "color",
+    "description": "Subtle fills such as code blocks or table headers.",
+    "cssVar": "--wds-semantic-color-bg-surface-muted"
+  },
+  "semantic.color.text.primary": {
+    "value": "#0F172A",
+    "type": "color",
+    "description": "Primary body and heading text (WCAG AAA on canvas).",
+    "cssVar": "--wds-semantic-color-text-primary"
+  },
+  "semantic.color.text.secondary": {
+    "value": "#475569",
+    "type": "color",
+    "description": "Supporting text and metadata (WCAG AA+ on canvas/surface).",
+    "cssVar": "--wds-semantic-color-text-secondary"
+  },
+  "semantic.color.text.inverse": {
+    "value": "#FFFFFF",
+    "type": "color",
+    "description": "Text on dark or solid accent surfaces.",
+    "cssVar": "--wds-semantic-color-text-inverse"
+  },
+  "semantic.color.text.link": {
+    "value": "#1D4ED8",
+    "type": "color",
+    "description": "Inline link color (never rely on color alone; keep underline).",
+    "cssVar": "--wds-semantic-color-text-link"
+  },
+  "semantic.color.border.subtle": {
+    "value": "#E2E8F0",
+    "type": "color",
+    "description": "Decorative dividers only; do not use alone for interactive boundaries.",
+    "cssVar": "--wds-semantic-color-border-subtle"
+  },
+  "semantic.color.border.strong": {
+    "value": "#64748B",
+    "type": "color",
+    "description": "Interactive control boundaries (inputs, checkboxes) meeting WCAG 1.4.11 3:1.",
+    "cssVar": "--wds-semantic-color-border-strong"
+  },
+  "semantic.color.action.primary": {
+    "value": "#1D4ED8",
+    "type": "color",
+    "description": "Primary interactive action fill.",
+    "cssVar": "--wds-semantic-color-action-primary"
+  },
+  "semantic.color.action.primaryHover": {
+    "value": "#1E40AF",
+    "type": "color",
+    "description": "Hover/pressed state for primary action.",
+    "cssVar": "--wds-semantic-color-action-primary-hover"
+  },
+  "semantic.color.action.onPrimary": {
+    "value": "#FFFFFF",
+    "type": "color",
+    "description": "Text/icon on primary action fill.",
+    "cssVar": "--wds-semantic-color-action-on-primary"
+  },
+  "semantic.color.focus.ring": {
+    "value": "#1D4ED8",
+    "type": "color",
+    "description": "High-contrast keyboard/accessibility focus indicator.",
+    "cssVar": "--wds-semantic-color-focus-ring"
+  },
+  "semantic.color.status.success": {
+    "value": "#047857",
+    "type": "color",
+    "description": null,
+    "cssVar": "--wds-semantic-color-status-success"
+  },
+  "semantic.color.status.successBg": {
+    "value": "#ECFDF5",
+    "type": "color",
+    "description": null,
+    "cssVar": "--wds-semantic-color-status-success-bg"
+  },
+  "semantic.color.status.warning": {
+    "value": "#92400E",
+    "type": "color",
+    "description": null,
+    "cssVar": "--wds-semantic-color-status-warning"
+  },
+  "semantic.color.status.warningBg": {
+    "value": "#FFFBEB",
+    "type": "color",
+    "description": null,
+    "cssVar": "--wds-semantic-color-status-warning-bg"
+  },
+  "semantic.color.status.danger": {
+    "value": "#B91C1C",
+    "type": "color",
+    "description": null,
+    "cssVar": "--wds-semantic-color-status-danger"
+  },
+  "semantic.color.status.dangerBg": {
+    "value": "#FEF2F2",
+    "type": "color",
+    "description": null,
+    "cssVar": "--wds-semantic-color-status-danger-bg"
+  },
+  "semantic.color.status.info": {
+    "value": "#0369A1",
+    "type": "color",
+    "description": null,
+    "cssVar": "--wds-semantic-color-status-info"
+  },
+  "semantic.color.status.infoBg": {
+    "value": "#F0F9FF",
+    "type": "color",
+    "description": null,
+    "cssVar": "--wds-semantic-color-status-info-bg"
+  }
+}

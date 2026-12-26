@@ -1,0 +1,22 @@
+{
+  "targetSize": {
+    "$type": "dimension",
+    "$description": "Accessible interactive hit-target minimums across platforms.",
+    "min": {
+      "$value": "24px",
+      "$description": "WCAG 2.2 AA (SC 2.5.8) minimum target size."
+    },
+    "ios": {
+      "$value": "44px",
+      "$description": "Apple HIG minimum recommended touch target (44x44pt)."
+    },
+    "android": {
+      "$value": "48px",
+      "$description": "Material Design / Android minimum recommended touch target (48x48dp)."
+    },
+    "comfortable": {
+      "$value": "44px",
+      "$description": "Recommended cross-platform default minimum target size."
+    }
+  }
+}

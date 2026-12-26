@@ -1,0 +1,9 @@
+{
+  "semantic": {
+    "focus": {
+      "$description": "Accessible focus indicator dimensions meeting WCAG 2.2 SC 2.4.11 & 2.4.13.",
+      "width": { "$type": "dimension", "$value": "{borderWidth.medium}" },
+      "offset": { "$type": "dimension", "$value": "2px" }
+    }
+  }
+}

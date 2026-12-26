@@ -1,0 +1,70 @@
+{
+  "semantic": {
+    "typography": {
+      "$description": "Cross-platform semantic text styles. Pair with Dynamic Type (iOS), sp scaling (Android), and rem (Web).",
+      "display": {
+        "fontFamily": { "$type": "fontFamily", "$value": "{font.family.sans}" },
+        "fontSize": { "$type": "dimension", "$value": "{font.size.4xl}" },
+        "fontWeight": { "$type": "fontWeight", "$value": "{font.weight.bold}" },
+        "lineHeight": { "$type": "number", "$value": "{font.lineHeight.tight}" },
+        "letterSpacing": { "$type": "dimension", "$value": "{font.letterSpacing.tight}" }
+      },
+      "heading1": {
+        "fontFamily": { "$type": "fontFamily", "$value": "{font.family.sans}" },
+        "fontSize": { "$type": "dimension", "$value": "{font.size.3xl}" },
+        "fontWeight": { "$type": "fontWeight", "$value": "{font.weight.bold}" },
+        "lineHeight": { "$type": "number", "$value": "{font.lineHeight.tight}" },
+        "letterSpacing": { "$type": "dimension", "$value": "{font.letterSpacing.tight}" }
+      },
+      "heading2": {
+        "fontFamily": { "$type": "fontFamily", "$value": "{font.family.sans}" },
+        "fontSize": { "$type": "dimension", "$value": "{font.size.2xl}" },
+        "fontWeight": { "$type": "fontWeight", "$value": "{font.weight.semibold}" },
+        "lineHeight": { "$type": "number", "$value": "{font.lineHeight.snug}" },
+        "letterSpacing": { "$type": "dimension", "$value": "{font.letterSpacing.tight}" }
+      },
+      "heading3": {
+        "fontFamily": { "$type": "fontFamily", "$value": "{font.family.sans}" },
+        "fontSize": { "$type": "dimension", "$value": "{font.size.xl}" },
+        "fontWeight": { "$type": "fontWeight", "$value": "{font.weight.semibold}" },
+        "lineHeight": { "$type": "number", "$value": "{font.lineHeight.snug}" },
+        "letterSpacing": { "$type": "dimension", "$value": "{font.letterSpacing.normal}" }
+      },
+      "body": {
+        "fontFamily": { "$type": "fontFamily", "$value": "{font.family.sans}" },
+        "fontSize": { "$type": "dimension", "$value": "{font.size.md}" },
+        "fontWeight": { "$type": "fontWeight", "$value": "{font.weight.regular}" },
+        "lineHeight": { "$type": "number", "$value": "{font.lineHeight.normal}" },
+        "letterSpacing": { "$type": "dimension", "$value": "{font.letterSpacing.normal}" }
+      },
+      "bodySmall": {
+        "fontFamily": { "$type": "fontFamily", "$value": "{font.family.sans}" },
+        "fontSize": { "$type": "dimension", "$value": "{font.size.sm}" },
+        "fontWeight": { "$type": "fontWeight", "$value": "{font.weight.regular}" },
+        "lineHeight": { "$type": "number", "$value": "{font.lineHeight.normal}" },
+        "letterSpacing": { "$type": "dimension", "$value": "{font.letterSpacing.normal}" }
+      },
+      "label": {
+        "fontFamily": { "$type": "fontFamily", "$value": "{font.family.sans}" },
+        "fontSize": { "$type": "dimension", "$value": "{font.size.sm}" },
+        "fontWeight": { "$type": "fontWeight", "$value": "{font.weight.medium}" },
+        "lineHeight": { "$type": "number", "$value": "{font.lineHeight.snug}" },
+        "letterSpacing": { "$type": "dimension", "$value": "{font.letterSpacing.normal}" }
+      },
+      "caption": {
+        "fontFamily": { "$type": "fontFamily", "$value": "{font.family.sans}" },
+        "fontSize": { "$type": "dimension", "$value": "{font.size.xs}" },
+        "fontWeight": { "$type": "fontWeight", "$value": "{font.weight.regular}" },
+        "lineHeight": { "$type": "number", "$value": "{font.lineHeight.normal}" },
+        "letterSpacing": { "$type": "dimension", "$value": "{font.letterSpacing.wide}" }
+      },
+      "code": {
+        "fontFamily": { "$type": "fontFamily", "$value": "{font.family.mono}" },
+        "fontSize": { "$type": "dimension", "$value": "{font.size.sm}" },
+        "fontWeight": { "$type": "fontWeight", "$value": "{font.weight.regular}" },
+        "lineHeight": { "$type": "number", "$value": "{font.lineHeight.relaxed}" },
+        "letterSpacing": { "$type": "dimension", "$value": "{font.letterSpacing.normal}" }
+      }
+    }
+  }
+}

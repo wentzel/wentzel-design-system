@@ -1,0 +1,48 @@
+{
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "sans": {
+        "$value": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+        "$description": "Platform-native sans-serif stack (SF Pro on iOS/macOS, Roboto on Android)."
+      },
+      "mono": {
+        "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", monospace",
+        "$description": "Platform-native monospace stack for code and tabular values."
+      }
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "regular": { "$value": 400 },
+      "medium": { "$value": 500 },
+      "semibold": { "$value": 600 },
+      "bold": { "$value": 700 }
+    },
+    "size": {
+      "$type": "dimension",
+      "$description": "Base type scale in px. Converted to rem (web), pt/Dynamic Type (iOS), and sp (Android) so user font scaling is always respected.",
+      "xs": { "$value": "12px", "$description": "Minimum recommended size for secondary metadata/captions." },
+      "sm": { "$value": "14px", "$description": "Compact body copy and labels." },
+      "md": { "$value": "16px", "$description": "Default readable body size." },
+      "lg": { "$value": "18px" },
+      "xl": { "$value": "20px" },
+      "2xl": { "$value": "24px" },
+      "3xl": { "$value": "30px" },
+      "4xl": { "$value": "36px" }
+    },
+    "lineHeight": {
+      "$type": "number",
+      "$description": "Unitless line-height multipliers. Body text stays >= 1.5 per WCAG 2.2 spacing guidance.",
+      "tight": { "$value": 1.2 },
+      "snug": { "$value": 1.35 },
+      "normal": { "$value": 1.5 },
+      "relaxed": { "$value": 1.65 }
+    },
+    "letterSpacing": {
+      "$type": "dimension",
+      "tight": { "$value": "-0.02em" },
+      "normal": { "$value": "0em" },
+      "wide": { "$value": "0.02em" }
+    }
+  }
+}
