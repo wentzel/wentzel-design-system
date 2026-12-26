@@ -641,33 +641,106 @@
       text-align: center;
     }
 
-    .motion-track {
-      height: 44px;
+    .motion-demo-btn {
+      appearance: none;
+      width: 100%;
+      padding: 0;
+      margin: 0;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      display: block;
+      border-radius: var(--wds-radius-md);
+    }
+
+    .motion-demo-btn:hover .motion-stage {
+      border-color: var(--wds-semantic-color-action-primary);
+    }
+
+    .motion-stage {
+      position: relative;
+      height: 52px;
       border-radius: var(--wds-radius-md);
       background: var(--wds-semantic-color-bg-surface-muted);
-      padding: 0 var(--wds-space-2);
+      border: 1px dashed var(--wds-semantic-color-border-strong);
+      padding: 0 10px;
       display: flex;
       align-items: center;
       overflow: hidden;
+      transition: border-color var(--wds-motion-duration-fast) var(--wds-motion-easing-standard);
+    }
+
+    .motion-guide {
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      top: 50%;
+      border-top: 2px dashed var(--wds-semantic-color-border-strong);
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    .motion-lane {
+      position: relative;
+      width: calc(100% - 48px);
+      height: 28px;
+    }
+
+    .motion-runner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform: translateX(0%);
+      transition-property: transform;
+      transition-timing-function: var(--wds-motion-easing-standard);
+      will-change: transform;
+    }
+
+    .motion-runner.moved {
+      transform: translateX(100%);
     }
 
     .motion-puck {
-      width: 36px;
-      height: 24px;
+      width: 48px;
+      height: 28px;
       border-radius: var(--wds-radius-sm);
       background: var(--wds-semantic-color-action-primary);
-      transition-property: transform;
-      transition-timing-function: var(--wds-motion-easing-standard);
+      color: var(--wds-semantic-color-action-on-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--wds-font-size-xs);
+      font-weight: var(--wds-font-weight-semibold);
+      font-variant-numeric: tabular-nums;
+      box-shadow: var(--wds-elevation-sm);
+      user-select: none;
     }
 
-    .motion-puck.moved {
-      transform: translateX(132px);
+    .motion-scale {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 6px;
+      font-size: var(--wds-font-size-xs);
+      color: var(--wds-semantic-color-text-secondary);
     }
 
-    @media (max-width: 480px) {
-      .motion-puck.moved {
-        transform: translateX(80px);
-      }
+    .motion-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: var(--wds-font-size-xs);
+    }
+
+    .motion-hint {
+      margin: 2px 0 8px;
+      font-size: var(--wds-font-size-xs);
+      color: var(--wds-semantic-color-text-secondary);
     }
 
     .force-focus {
@@ -1170,38 +1243,98 @@
       `;
     }
 
+    function updateMotionDurations() {
+      const panel = document.getElementById('panel-motion');
+      if (!panel) return;
+      panel.querySelectorAll('[data-motion-name]').forEach((card) => {
+        const rawMs = Number(card.dataset.rawMs);
+        const activeMs = state.reducedMotion ? 0 : rawMs;
+        const runner = card.querySelector('.motion-runner');
+        const label = card.querySelector('.motion-dur-label');
+        if (runner) runner.style.transitionDuration = `${activeMs}ms`;
+        if (label) {
+          label.textContent = `${activeMs}ms${state.reducedMotion && rawMs > 0 ? ' (reduced)' : ''}`;
+        }
+      });
+      const playBtn = document.getElementById('toggle-motion-btn');
+      if (playBtn) {
+        playBtn.textContent = state.moved ? '← Play Back' : 'Play All →';
+      }
+    }
+
+    function replayMotionCard(card) {
+      const runner = card.querySelector('.motion-runner');
+      const puck = card.querySelector('.motion-puck');
+      if (!runner) return;
+      const rawMs = Number(card.dataset.rawMs);
+      const activeMs = state.reducedMotion ? 0 : rawMs;
+
+      runner.style.transitionDuration = '0ms';
+      runner.classList.remove('moved');
+      if (puck) puck.textContent = '▸';
+      // Force reflow so the browser commits the Start position before animating to End.
+      void runner.offsetWidth;
+      runner.style.transitionDuration = `${activeMs}ms`;
+      runner.classList.add('moved');
+      if (puck) puck.textContent = '◂';
+    }
+
     function renderMotion() {
       const tokens = currentTokens();
+      const hints = {
+        instant: 'Immediate swap / reduced-motion fallback',
+        fast: 'Hover states, focus rings, toggles',
+        normal: 'Menus, tooltips, tabs, fade-ins',
+        slow: 'Modals, drawers, bottom sheets',
+      };
+
       const tracks = ['instant', 'fast', 'normal', 'slow'].map((name) => {
         const key = `motion.duration.${name}`;
         const t = tokens[key];
         const rawMs = msNumber(t.value);
         const activeMs = state.reducedMotion ? 0 : rawMs;
         return `
-          <div class="card">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:var(--wds-font-size-xs);">
+          <div class="card" data-motion-name="${escapeHtml(name)}" data-raw-ms="${rawMs}">
+            <div class="motion-meta">
               <strong>${escapeHtml(key)}</strong>
-              <span class="mono" style="color:var(--wds-semantic-color-text-secondary);">${activeMs}ms${state.reducedMotion && rawMs > 0 ? ' (reduced)' : ''}</span>
+              <span class="motion-dur-label mono" style="color:var(--wds-semantic-color-text-secondary);">${activeMs}ms${state.reducedMotion && rawMs > 0 ? ' (reduced)' : ''}</span>
             </div>
-            <div class="motion-track">
-              <div class="motion-puck ${state.moved ? 'moved' : ''}" style="transition-duration:${activeMs}ms;"></div>
-            </div>
+            <p class="motion-hint">${escapeHtml(hints[name])}</p>
+            <button type="button" class="motion-demo-btn" aria-label="Replay ${escapeHtml(name)} (${rawMs}ms) animation">
+              <span class="motion-stage" aria-hidden="true">
+                <span class="motion-guide"></span>
+                <span class="motion-lane">
+                  <span class="motion-runner ${state.moved ? 'moved' : ''}" style="transition-duration:${activeMs}ms;">
+                    <span class="motion-puck">${state.moved ? '◂' : '▸'}</span>
+                  </span>
+                </span>
+              </span>
+              <span class="motion-scale mono" aria-hidden="true">
+                <span>Start</span>
+                <span>Click track to replay</span>
+                <span>End</span>
+              </span>
+            </button>
           </div>
         `;
       }).join('');
 
+      const osReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       document.getElementById('panel-motion').innerHTML = `
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;">
           <div>
-            <h2 class="section-title" style="margin-bottom:2px;">Motion Durations</h2>
-            <p class="section-desc" style="margin-bottom:0;">Automatically collapses to <code class="mono">0ms</code> under <code class="mono">prefers-reduced-motion: reduce</code>.</p>
+            <h2 class="section-title" style="margin-bottom:2px;">Motion Duration Demos</h2>
+            <p class="section-desc" style="margin-bottom:0;">
+              Side-by-side timing preview using <code class="mono">cubic-bezier(0.2, 0, 0, 1)</code>.
+              Automatically collapses to <code class="mono">0ms</code> under <code class="mono">prefers-reduced-motion: reduce</code>${osReduced ? ' (detected on your device)' : ''}.
+            </p>
           </div>
           <div class="btn-row">
             <label style="display:inline-flex;align-items:center;gap:6px;font-size:var(--wds-font-size-sm);cursor:pointer;">
               <input id="reduce-motion-toggle" type="checkbox" ${state.reducedMotion ? 'checked' : ''} />
               Simulate reduced motion
             </label>
-            <button type="button" id="toggle-motion-btn" class="btn btn-primary">Toggle Position</button>
+            <button type="button" id="toggle-motion-btn" class="btn btn-primary">${state.moved ? '← Play Back' : 'Play All →'}</button>
           </div>
         </div>
         <div class="grid-2">${tracks}</div>
@@ -1217,11 +1350,24 @@
 
       document.getElementById('reduce-motion-toggle').addEventListener('change', (e) => {
         state.reducedMotion = e.target.checked;
-        renderMotion();
+        updateMotionDurations();
       });
+
       document.getElementById('toggle-motion-btn').addEventListener('click', () => {
         state.moved = !state.moved;
-        renderMotion();
+        document.querySelectorAll('#panel-motion .motion-runner').forEach((runner) => {
+          runner.classList.toggle('moved', state.moved);
+          const puck = runner.querySelector('.motion-puck');
+          if (puck) puck.textContent = state.moved ? '◂' : '▸';
+        });
+        updateMotionDurations();
+      });
+
+      document.querySelectorAll('#panel-motion .motion-demo-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const card = btn.closest('[data-motion-name]');
+          if (card) replayMotionCard(card);
+        });
       });
     }
 
